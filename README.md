@@ -2,7 +2,7 @@
 
 Vicces oldal azokról a dolgokról, amiket mindenki utál csinálni. Házigazda: Odakozmált Marci, a morcos lábas.
 
-**Megnyitás:** https://themimodev.github.io/ugyutalok/
+**Megnyitás:** https://ugyutalok.hu/
 
 ## Mi micsoda
 
