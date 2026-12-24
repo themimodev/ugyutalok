@@ -58,6 +58,8 @@ h1{font-size:clamp(44px,8vw,96px)}
 #kuld input{flex:1 1 230px;font-size:22px;min-height:60px}
 #kuld .g{min-height:60px}
 #kosz{margin-top:10px;font-weight:500}
+#kosz b{display:block;width:fit-content;max-width:100%;margin:4px 0 8px;padding:10px 16px;background:#fff;border:3px solid #1f1b2e;border-radius:4px 16px 16px 16px;font-size:1.15rem;font-weight:600;line-height:1.35}
+#kosz a{color:inherit;font-weight:600;white-space:nowrap}
 .hos .be{margin-top:12px;max-width:40ch}.mot{font-size:clamp(20px,2.7vw,27px);line-height:1.18;margin-top:22px;max-width:23em;text-wrap:balance}.mot span{display:block;color:var(--r)}
 #edeny{display:block;width:100%;max-width:470px;margin:0 auto -6px;cursor:pointer;border:0;background:none;padding:0}
 #edeny svg{display:block;width:100%;height:auto;overflow:visible}
@@ -163,7 +165,7 @@ footer .d{font-size:26px;margin-bottom:8px}
 <section id="nagy"><div class="w por"><div><h2>Ha nagyobb a baj</h2><p>Van valami a munkádban, amit minden héten kézzel csinálsz, és már a gondolatától is rosszul vagy? Készítek rá egy eszközt, ami a te táblázatodat ismeri.</p>
 <ol><li><b>Megmutatod</b>Leírod, mit csinálsz most. Kitalált adatokkal is jó, titkosat ne küldj.</li><li><b>Mondok egy árat</b>Előre megtudod, mennyibe kerül. Ha sok, nem történt semmi.</li><li><b>Kipróbálod, aztán fizetsz</b>Csak akkor, ha tényleg megszabadultál tőle.</li></ol></div>
 <form id="ker"><div class="koz"><svg viewBox="0 0 420 556" aria-hidden="true"><use href="#marci"/><path d="M126 424l84 24 84-24v38l-84-6-84 6z" fill="#fff" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/><path d="M190 440h40l8 22-10 8 22 56-40 26-40-26 22-56-10-8z" fill="#2650cf" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/></svg><p><b class="d">Kozma úr átveszi az ügyet.</b>Ugyanaz a lábas, csak itt nyakkendőben.</p></div><label>Mit utálsz csinálni a munkádban?<textarea id="uz" placeholder="Minden hónapban két árlistát kell összenéznem…"></textarea></label><button class="g">Szabadíts meg tőle!</button><p style="font-size:15px;color:var(--soft)">Egy Google-űrlapon folytatod, ott add meg, hova válaszoljak.</p><p id="kerv" role="status"></p></form></div></section>
-<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><p>Amit a sorsolóba és a névsorokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.24.9</p></div></footer>
+<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><p>Amit a sorsolóba és a névsorokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.24.10</p></div></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -249,11 +251,17 @@ function urlap(adat,hova){
   $(hova).querySelector('a').href=cim}
 $('elkuld').onclick=()=>{if(!S.szav.length&&!S.sajat.length){$('elkv').textContent='Előbb nyomj rá legalább egyre, vagy írd be fent a sajátodat.';return}
   szamol('elkuldom','Elküldöm Marcinak');urlap([...S.szav.map(s=>['pipa',s]),['mas',S.sajat.join(', ')]],'elkv')};
+const BE=[[/excel|tablazat|masolgat|masolni|gepel|adminisztr|papirmunk|adatot/,'Ez már Kozma úr asztala. Görgess lejjebb, ő nyakkendőt is vett hozzá.'],[/tanul|vizsg|lecke|hazi felad|dolgozat|iskol|matek|matemat/,'Én is csak odaégésből tanulok.'],[/dolgoz|munka|\bmelo/,'Én a tűzön dolgozom. Szó szerint. Mondjad csak.'],[/felkel|koran kel|ebred|ebreszt/,'Engem reggel forró vízzel ébresztenek. Folytasd.'],[/aludni|lefekud|lefekved/,'Engem minden este a mosogatóban hagynak. Jó éjt.'],[/hetfo/,'Nekem minden nap hétfő.'],[/fonok/,'Az én főnököm a fedő. Ő is csak rám ül.'],[/vasalni|vasalas/,'Gyűrötten is ugyanaz a pulóver.'],[/porsziv/,'Told a szőnyeg alá. Én nem láttam semmit.'],[/ablak/,'Mosd le, és holnap esik. Ez a törvény.'],[/takarit|rendet rak|felmos|port torol|portorol|pakolni/,'Kapcsold le a villanyt, és máris rend van.'],[/tereget|zokni|hajtogat|\bmosni/,'A zokni párja nálam sincs. Már kérdezték.'],[/agynemu|huzat|paplan/,'Bemászol a paplanhuzatba, és onnantól ott laksz.'],[/\bkuka(t|hoz)?\b|szemetet|szelektiv/,'Nyomkodd lejjebb, még fér rá.'],[/hagyma|hagymat|krumpli|pucol|hamoz/,'A hagymánál végre más is sír, nem csak én.'],[/vasarol|\bbolt/,'Mosogatószivacsot ne hozz. Kösz.'],[/szamlat|csekk|fizetni|adobeval|adozni/,'Hó végére én is kiürülök.'],[/telefon|ugyintez|ugyfelszolg|ugyet intez/,'Ha áztatni szeretne, nyomja meg az egyest.'],[/\bvarni|varakoz|sorban all/,'Várni? Én tegnap óta ázom.'],[/dugo|parkol|\bvezetni/,'Dugó? Az nálunk a lefolyóban szokott lenni.'],[/\bbusz|metro|villamos|\bvonat|utazni|\bbkv|ingazni/,'Én a polcról se jutok le segítség nélkül.'],[/sportol|edzeni|futni|tornaz|konditer/,'Én egész nap tányérokat emelek. Nem lett tőle jobb kedvem.'],[/fazni|hideg|havat|holapat/,'Gyere közelebb, most vettek le a tűzről.'],[/izzad|kanikula|hoseg/,'Neked legalább nem rakták rád a fedőt.'],[/ajandek|karacsony|csomagol/,'Én egy súrolószivacsot kaptam. Masnival.'],[/\bember/,'Egyetértünk. Te kivétel vagy, de csak ma.'],[/\bmarci|\blabas/,'Vettem. Ez kölcsönös.']];
+const MAS=['Teljesen megértem.','Na végre, hogy valaki kimondta.','Ezt én is utálom. Pedig nem is próbáltam.','Hallom, hallom, csak tele van a fejem.','Ülj ide mellém, ázunk együtt.'];let masik='';
+const BAJ=/(^|\s)(elni|letezni)\W*$|^(sajat )?magam(at)?\W*$|\beletem(et)?\W*$|ongyil|meghal/;
 const VAN=[[/mosogat|edény|tányér/i,'#kesz','Arra már van valami, pörgesd meg lent!'],[/főz|vacsor|ebéd|enni/i,'#mas','Arra már van valami, kicsit lejjebb kapsz vacsorát.'],[/jelsz/i,'#ujjel','Arra már van valami, kicsit lejjebb kapsz jelszót.']];
 $('kuld').onsubmit=e=>{e.preventDefault();const t=$('mit').value.trim().replace(/^úgy utálok[\s.…]*/i,'').replace(/^[.…\s]+/,'');if(!t){$('kosz').textContent='Na, ki vele, biztos van valami.';$('mit').focus();return}
+  const n=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');$('mit').blur();
+  if(BAJ.test(n)){$('mit').value='';$('kosz').innerHTML='Ezen nem viccelek. Ha tényleg így érzed, hívd a <a href="tel:116123">116-123</a>-at, éjjel-nappal ingyenes, és meghallgatnak.';return}
   szamol('kimondom','Beírta, mit utál');
   const v=VAN.find(([r])=>r.test(t));if(v){$('kosz').textContent=v[2];document.querySelector(v[1]).scrollIntoView({block:v[1]==='#kesz'?'start':'center'});$('mit').value='';return}
-  if(!S.sajat.includes(t))S.sajat=[t,...S.sajat].slice(0,20);ment();lista();$('mit').value='';$('kosz').textContent='Teljesen megértem. Felírtam lent a listára, onnan tudod elküldeni.'};
+  if(!S.sajat.includes(t))S.sajat=[t,...S.sajat].slice(0,20);ment();lista();$('mit').value='';const j=BE.find(([r])=>r.test(n));if(!j)masik=valassz(MAS,masik);
+  $('kosz').innerHTML='<b>'+(j?j[1]:masik)+'</b>Felírtam lent a listára, onnan tudod elküldeni.';mond(j?'Na, ezt én is.':'Hallottam.');$('edeny').classList.toggle('m')};
 $('ker').onsubmit=e=>{e.preventDefault();const t=$('uz').value.trim();if(!t){$('kerv').textContent='Írd le pár szóban, mi az, amitől megszabadulnál.';return}szamol('kozma-ur','Kozma úrnak írt');urlap([['munka',t.slice(0,1500)]],'kerv')};
 
 S.szav=S.szav.filter(x=>L.some(l=>l[0]===x));
