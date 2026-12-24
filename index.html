@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Úgy utálok…</title>
+<meta name="description" content="Fejezd be a mondatot! Ki mosogat ma, mi legyen a vacsora, és Odakozmált Marci, aki mindig pont annyira morcos, mint te.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:url" content="https://themimodev.github.io/ugyutalok/">
+<meta property="og:title" content="Úgy utálok… mosogatni">
+<meta property="og:description" content="Fejezd be a mondatot! Ki mosogat ma, mi legyen a vacsora, és Odakozmált Marci, aki mindig pont annyira morcos, mint te.">
+<meta property="og:image" content="https://themimodev.github.io/ugyutalok/marci.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="ikon.svg">
+<style>
+@font-face{font-family:"Titan One";font-weight:400;font-display:swap;src:url(betuk/titan-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Titan One";font-weight:400;font-display:swap;src:url(betuk/titan-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF}
+@font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(betuk/rubik-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(betuk/rubik-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF}
+@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(betuk/rubik-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(betuk/rubik-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02FF}
+@font-face{font-family:"Rubik";font-weight:600;font-display:swap;src:url(betuk/rubik-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Rubik";font-weight:600;font-display:swap;src:url(betuk/rubik-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF}
+:root{color-scheme:light;--y:#ffd02e;--ink:#1f1b2e;--b:#2650cf;--r:#cb3420;--w:#fff;--soft:#5b566b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:"Titan One",Rubik,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4.6vw,44px)}h3{font-size:23px}p{margin:0}
+.w{max-width:1160px;margin:auto;padding-inline:max(18px,4vw)}
+section{padding-block:clamp(40px,6vw,76px)}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea{width:100%;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:10px 14px;min-height:48px}
+.g{cursor:pointer;min-height:48px;padding:10px 20px;border:3px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;font-weight:600;transition:transform .1s}
+.g:active{transform:translateY(2px)}.g.v{background:#fff;color:var(--ink)}.g:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:4px solid #7ea2ff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fent{background:var(--y);padding-block:0;position:relative;overflow:hidden}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:14px}
+nav a{color:var(--ink);font-weight:500;padding-block:10px;text-underline-offset:4px}
+.hos{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:end}
+.hos>div{align-self:center;padding-block:10px 90px}
+h1{font-size:clamp(44px,8vw,96px)}
+#kuld{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+#kuld input{flex:1 1 230px;font-size:22px;min-height:60px}
+#kuld .g{min-height:60px}
+#kosz{margin-top:10px;font-weight:500}
+.hos .be{margin-top:12px;max-width:46ch}.mot{font-size:clamp(20px,2.7vw,27px);line-height:1.18;margin-top:22px;max-width:23em;text-wrap:balance}.mot span{display:block;color:var(--r)}
+#edeny{display:block;width:100%;max-width:470px;margin:0 auto -6px;cursor:pointer;border:0;background:none;padding:0}
+#edeny svg{display:block;width:100%;height:auto;overflow:visible}
+#szem{animation:pisl 5s infinite;transform-origin:210px 330px}
+@keyframes pisl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#torony{transform-origin:210px 262px;transition:transform .25s}
+#cedula{transform-origin:16px 352px;transform:rotate(7deg);transition:transform .25s}#edeny.m #cedula{transform:rotate(-7deg)}
+#edeny:hover #torony{transform:rotate(1.5deg)}#edeny.m #torony{transform:rotate(-3deg)}
+.hab{position:absolute;inset:auto 0 -1px;height:46px;background:radial-gradient(circle at 23px 32px,#fff 26px,transparent 26.5px) 0 0/46px 46px repeat-x,radial-gradient(circle at 80px 46px,#fff 44px,transparent 44.5px) 0 0/207px 46px repeat-x;pointer-events:none}
+@media(max-width:700px){.hos{grid-template-columns:minmax(0,1fr);gap:0}.hos>div{padding-block:4px 34px}#edeny{max-width:330px}nav{gap:0 18px}nav a{font-size:16px}}
+</style>
+<section id="fent"><div class="w">
+<nav aria-label="Menü"><a href="#kesz">Ami már kész</a><a href="#szavazz">Szavazz</a><a href="#nagy">Nagyobb a baj</a></nav>
+<div class="hos"><div><h1>Úgy utálok…</h1>
+<form id="kuld"><input id="mit" maxlength="70" aria-label="Úgy utálok…" placeholder="mosogatni" autocomplete="off"><button class="g">Kimondom</button></form>
+<p id="kosz" role="status"></p>
+<p class="d mot">Máshol minden a legjobb, legszebb, legfinomabb. <span>Nálunk ázik.</span></p>
+<p class="be">Én úgy utáltam táblázatot másolgatni, hogy inkább írtam rá egy programot. Írd be, te mit utálsz, hátha arra is lesz valami.</p></div>
+<button id="edeny" aria-label="Odakozmált Marci, a morcos lábas, fején egy torony mosatlannal. Kattints rá, és beszól."><svg viewBox="0 0 420 470" aria-hidden="true">
+<g id="bub"><path d="M20 8h196a18 18 0 0 1 18 18v36a18 18 0 0 1-18 18H92l-16 34-10-34H20A18 18 0 0 1 2 62V26A18 18 0 0 1 20 8z" fill="#fff" stroke="#1f1b2e" stroke-width="4"/><text id="szo" x="118" text-anchor="middle" font-family="Rubik,system-ui,sans-serif" font-weight="600" font-size="21" fill="#1f1b2e"><tspan x="118" y="41">Odakozmált Marci</tspan><tspan x="118" y="64">vagyok.</tspan></text></g>
+<g id="marci"><g id="torony">
+<g transform="rotate(5 210 250)"><path d="M72 236h276q-14 24-66 26H138q-52-2-66-26z" fill="#fff"/><path d="M270 236h78q-14 24-66 26h-40q24-6 28-26z" fill="#c9d6f7"/><rect x="66" y="230" width="288" height="11" rx="5.500" fill="#2650cf"/></g>
+<g transform="rotate(-4 210 214)"><path d="M88 204h250q-12 22-60 24H148q-48-2-60-24z" fill="#ffe9e2"/><path d="M262 204h76q-12 22-60 24h-38q20-6 22-24z" fill="#f3bfb1"/><rect x="82" y="198" width="262" height="11" rx="5.500" fill="#cb3420"/><path d="M118 209q2 26 11 26t9-26z" fill="#ff8a1f"/><path d="M146 209q1 14 7 14t7-14z" fill="#ff8a1f"/></g>
+<g transform="rotate(2 210 180)"><path d="M104 172h214q-10 21-52 23H156q-42-2-52-23z" fill="#fff"/><path d="M250 172h68q-10 21-52 23h-34q17-6 18-23z" fill="#c9d6f7"/><rect x="98" y="166" width="226" height="11" rx="5.500" fill="#2650cf"/></g>
+<g transform="rotate(-6 220 130)"><path d="M136 104h168q-4 60-58 62h-52q-54-2-58-62z" fill="#3f9fd8"/><path d="M262 104h42q-4 60-58 62h-22q36-12 38-62z" fill="#2b7db0"/><rect x="130" y="97" width="180" height="13" rx="6.500" fill="#7cc6ee"/><path d="M152 120q3 24 18 34" fill="none" stroke="#bfe5f8" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(290 92) rotate(24)" fill="none" stroke="#777488" stroke-linecap="round" stroke-width="7"><path d="M0 6v-58" stroke-width="9"/><path d="M-15-92v22q0 18 15 18t15-18v-22M0-92v38"/></g></g>
+</g>
+<path d="M58 306H28a14 14 0 0 0-14 14v20a14 14 0 0 0 14 14h34M362 306h30a14 14 0 0 1 14 14v20a14 14 0 0 1-14 14h-34" fill="none" stroke="#8f2112" stroke-width="15"/>
+<path d="M54 268h312v150q0 52-52 52H106q-52 0-52-52z" fill="#e2472f"/><path d="M300 268h66v150q0 52-52 52h-60q46-16 46-70z" fill="#b92e19"/><rect x="42" y="256" width="336" height="24" rx="12" fill="#f4705a"/><rect x="292" y="256" width="86" height="24" rx="12" fill="#cb3f2a"/><path d="M80 300v78" stroke="#f79a88" stroke-width="10" stroke-linecap="round"/>
+<g id="szem"><ellipse cx="160" cy="336" rx="27" ry="25" fill="#fff"/><ellipse cx="256" cy="336" rx="27" ry="25" fill="#fff"/><circle id="p1" cx="164" cy="342" r="11" fill="#1f1b2e"/><circle id="p2" cx="252" cy="342" r="11" fill="#1f1b2e"/></g>
+<path id="szemold" d="M124 304l66 18M292 304l-66 18" stroke="#1f1b2e" stroke-width="15" stroke-linecap="round" fill="none"/>
+<path d="M172 404q36-30 72 0" stroke="#1f1b2e" stroke-width="10" stroke-linecap="round" fill="none"/>
+</g>
+<g transform="translate(0 -9)"><g id="cedula"><path d="M16 352q-2 14 2 24" fill="none" stroke="#1f1b2e" stroke-width="4"/><path d="M-26 380q0-8 8-8h78q8 0 8 8v24q0 8-8 8h-78q-8 0-8-8z" fill="#fff" stroke="#1f1b2e" stroke-width="4"/><text x="21" y="400" text-anchor="middle" font-family="Titan One,Rubik,sans-serif" font-size="22" fill="#1f1b2e">Marci</text></g></g>
+</svg></button></div></div><div class="hab"></div></section>
+
+<style>
+#kesz{background:var(--b);color:#fff}
+.por{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.por p{margin-top:12px}.por label{display:block;margin-top:20px;font-weight:500}.por input{margin-top:6px;color:var(--ink)}
+.por .g{margin-top:14px;background:var(--y);color:var(--ink)}
+#ki{font-size:clamp(23px,3.5vw,34px);margin-top:20px;min-height:2.1em}
+#ki small{display:block;font:400 17px/1.5 Rubik,sans-serif;margin-top:6px}
+.tany{position:relative;max-width:460px;width:100%;margin:auto}
+.tany svg{cursor:pointer;display:block;width:100%;height:auto}
+#forgo{transition:transform 3.4s cubic-bezier(.12,.7,.12,1);transform-origin:200px 200px}
+@media(max-width:700px){.por{grid-template-columns:minmax(0,1fr)}.tany{max-width:340px}}
+</style>
+<section id="kesz"><div class="w por"><div><h2>…mosogatni</h2><p>Mosogatni helyetted nem tudok, de legalább ne ezen vesszetek össze.</p>
+<label for="nevek">Kik közül? Vesszővel válaszd el a neveket.</label><input id="nevek" value="Anya, Apa, Bence, Luca" autocomplete="off">
+<button class="g" id="porget">Ki mosogat ma?</button><p id="ki" class="d" role="status"></p></div>
+<div class="tany"><svg viewBox="0 0 400 412" role="img" aria-label="Tányér alakú szerencsekerék a nevekkel"><circle cx="206" cy="210" r="194" fill="#1b3a99"/><circle cx="200" cy="200" r="194" fill="#fff"/><circle cx="200" cy="200" r="180" fill="none" stroke="#7ea2ff" stroke-width="6"/><g id="forgo"></g><circle cx="200" cy="200" r="20" fill="#fff" stroke="#1f1b2e" stroke-width="5"/><path d="M178 2h44l-22 52z" fill="#cb3420" stroke="#1f1b2e" stroke-width="5" stroke-linejoin="round"/></svg></div></div></section>
+
+<style>
+.harom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,52px)}
+.harom article{display:flex;flex-direction:column;gap:14px;align-items:start}
+.harom h3{min-height:2.1em;display:flex;align-items:end}
+.nagy{font-size:26px;color:var(--r);min-height:2.1em;display:flex;align-items:center;overflow-wrap:anywhere}
+#jel{font:600 20px/1.35 ui-monospace,Consolas,monospace;border:3px dashed var(--ink);border-radius:12px;background:#fff;padding:12px 14px;width:100%;text-align:left;cursor:pointer;min-height:64px;overflow-wrap:anywhere}
+.val{display:flex;gap:8px;flex-wrap:wrap}.val .g[aria-pressed=true]{background:var(--y)}.val .g{padding-inline:14px}
+.ket{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.ket label{font-weight:500;font-size:15px}.ket textarea{height:132px;padding:8px 10px;font-size:16px;margin-top:4px;resize:vertical}
+#kul{width:100%}#kul b{color:var(--r);font-weight:600}
+.also{margin-top:auto}
+@media(max-width:860px){.harom{grid-template-columns:minmax(0,1fr)}.harom h3,.nagy{min-height:0}.harom article+article{border-top:3px solid var(--ink);padding-top:26px}}
+</style>
+<section><div class="w harom">
+<article><h3>…kitalálni, mi legyen a vacsora</h3><div class="val" role="group" aria-label="Mennyi időd van?"><button class="g v" data-ido="0" aria-pressed="true">Gyorsan</button><button class="g v" data-ido="1" aria-pressed="false">Ráérek</button></div><p class="nagy d" id="kaja" role="status"></p><button class="g also" id="mas">Ne, valami mást!</button></article>
+<article><h3>…jelszót kitalálni</h3><p>Kimondható, de senki nem jön rá. Kattints rá, és kimásolod.</p><button id="jel" title="Kattints a másoláshoz"></button><button class="g also" id="ujjel">Kérek másikat</button></article>
+<article><h3>…két névsort összenézni</h3><div class="ket"><label>Kit hívtam meg<textarea id="la" spellcheck="false">Kinga
+Zoli
+Eszti
+Marci
+Nóri</textarea></label><label>Ki jelzett vissza<textarea id="lb" spellcheck="false">eszti
+Kinga
+Marci
+Tomi</textarea></label></div><p id="kul" role="status"></p><a class="also" href="#nagy" style="color:var(--b);font-weight:500">Excel-fájlokra kellene?</a></article>
+</div></section>
+
+<style>
+#szavazz{background:var(--y)}
+#szavazz .w>p{margin:10px 0 24px;max-width:56ch}
+.s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding-block:12px;border-top:3px solid var(--ink)}
+#elkuld{margin-top:24px;background:var(--r);font-size:19px;padding-inline:28px}#szavazz #elkv{margin:12px 0 0;font-weight:500}
+.s:last-child{border-bottom:3px solid var(--ink)}
+.s .d{font-size:clamp(19px,2.8vw,25px);overflow-wrap:anywhere}
+.s small{font-size:15px;display:block;margin-top:2px}
+.s .g{min-width:112px}.s .g[aria-pressed=true]{background:var(--r)}
+</style>
+<section id="szavazz"><div class="w"><h2>Erre még nincs semmi</h2><p>Nyomd meg, amit te is utálsz, aztán küldd el. Amelyik a legtöbbet kapja, arra készül a következő.</p><div id="lista"></div><button class="g" id="elkuld"></button><p id="elkv" role="status"></p></div></section>
+
+<style>
+#nagy{background:var(--r);color:#fff}
+#nagy ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
+#nagy li b{font:400 20px/1.2 "Titan One",Rubik,sans-serif;display:block;color:#ffe38a}
+#nagy form{background:#fff;color:var(--ink);border-radius:18px;padding:0 clamp(18px,3vw,28px) clamp(18px,3vw,28px);display:grid;gap:14px;overflow:hidden}
+.koz{background:var(--y);margin:0 calc(-1*clamp(18px,3vw,28px)) 4px;padding:14px clamp(18px,3vw,28px) 0;display:flex;gap:16px;align-items:center}.koz svg{width:128px;flex:none;display:block}.koz p{margin:0 0 12px}.koz b{display:block;font-size:22px;font-weight:400;line-height:1.15;margin-bottom:6px}
+#nagy form label{font-weight:500}#nagy form textarea{height:130px;margin-top:6px;resize:vertical}#nagy form input{margin-top:6px}
+footer{background:var(--ink);color:#fff;padding-block:28px;font-size:15px}
+footer .d{font-size:26px;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid #fff;padding:9px 18px;border-radius:10px;font-weight:500;opacity:0;transition:opacity .15s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+<section id="nagy"><div class="w por"><div><h2>Ha nagyobb a baj</h2><p>Van valami a munkádban, amit minden héten kézzel csinálsz, és már a gondolatától is rosszul vagy? Készítek rá egy eszközt, ami a te táblázatodat ismeri.</p>
+<ol><li><b>Megmutatod</b>Leírod, mit csinálsz most. Kitalált adatokkal is jó, titkosat ne küldj.</li><li><b>Mondok egy árat</b>Előre megtudod, mennyibe kerül. Ha sok, nem történt semmi.</li><li><b>Kipróbálod, aztán fizetsz</b>Csak akkor, ha tényleg megszabadultál tőle.</li></ol></div>
+<form id="ker"><div class="koz"><svg viewBox="0 0 420 556" aria-hidden="true"><use href="#marci"/><path d="M126 424l84 24 84-24v38l-84-6-84 6z" fill="#fff" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/><path d="M190 440h40l8 22-10 8 22 56-40 26-40-26 22-56-10-8z" fill="#2650cf" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/></svg><p><b class="d">Kozma úr átveszi az ügyet.</b>Ugyanaz a lábas, csak itt nyakkendőben.</p></div><label>Mit utálsz csinálni a munkádban?<textarea id="uz" placeholder="Minden hónapban két árlistát kell összenéznem…"></textarea></label><button class="g">Szabadíts meg tőle!</button><p style="font-size:15px;color:var(--soft)">Egy Google-űrlapon folytatod, ott add meg, hova válaszoljak.</p><p id="kerv" role="status"></p></form></div></section>
+<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><p>Amit a sorsolóba és a névsorokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. v2026.12.24</p></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ===== BEÁLLÍTÁS: ide kerül a Google-űrlap =====
+   URLAP: az űrlap teljes címe, a végén /viewform
+   MEZO:  a kérdések azonosítói az „Előre kitöltött link” alapján (entry.123456) */
+const URLAP='';
+const MEZO={pipa:'',mas:'',munka:''};
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const vel=n=>{const m=Math.floor(2**32/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const valassz=(t,ne)=>{const u=t.filter(x=>x!==ne);return u[vel(u.length)]};
+let S={nevek:$('nevek').value,szav:[],sajat:[],la:$('la').value,lb:$('lb').value,ido:0};
+const KULCS='ugyutalok';try{Object.assign(S,JSON.parse(localStorage.getItem(KULCS)||'{}'))}catch{}
+const ment=()=>{try{localStorage.setItem(KULCS,JSON.stringify(S))}catch{}};
+let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1400)};
+
+/* morcos lábas */
+const MORG=['Nem én kezdtem.','Már megint én?','Áztass be holnapig!','Nem én ettem!','Jó, de ki töröl el?','Tegnap is én voltam!','Ez nem kosz, ez patina.','Az a villa nem is az enyém.','Te főztél, én szenvedek.','Holnapot mondtál. Tegnap.','Mosogatógép? Az unokatesóm.','Kapard, de csak szépen!','Ne nézz így, te hagytál itt.','Még egy tányér, és borulok.','Én csak ázom, és kész.','Székelykáposzta volt, látszik?'];
+{const d=new Date;if(d.getMonth()===11&&d.getDate()>=24&&d.getDate()<=26)MORG.push('Ünnep van? Nekem ez műszak.','Halászlé, bejgli, aztán én.','A bejglis tálcát se felejtsd!')}
+let mo='',eddig=[];
+function mond(t){let a=[t];if(t.length>17){const k=[...t].map((c,i)=>c===' '?i:-1).filter(i=>i>0).sort((x,y)=>Math.abs(x-t.length/2)-Math.abs(y-t.length/2))[0];if(k)a=[t.slice(0,k),t.slice(k+1)]}
+  $('szo').innerHTML=a.map((x,i)=>`<tspan x="118" y="${a.length>1?41+i*23:52}">${esc(x)}</tspan>`).join('')}
+$('edeny').onclick=()=>{mo=valassz(MORG.filter(x=>!eddig.includes(x)),mo);eddig=[...eddig,mo].slice(-9);mond(mo);$('edeny').classList.toggle('m')};
+addEventListener('pointermove',e=>{const r=$('edeny').getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/300)),y=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.7)/300));$('p1').setAttribute('transform',`translate(${x*9} ${y*7})`);$('p2').setAttribute('transform',`translate(${x*9} ${y*7})`)});
+
+/* sorsoló */
+let szog=0,nyert='';const SZIN=['#ffd02e','#ffe9e2','#bfe5f8','#fff3c4'];
+const nevek=()=>[...new Set($('nevek').value.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean))].slice(0,12);
+function kerek(){const N=nevek(),n=N.length,R=168,p=a=>[200+R*Math.sin(a),200-R*Math.cos(a)].map(x=>x.toFixed(1)).join(' ');
+  $('forgo').innerHTML=n<2?`<circle cx="200" cy="200" r="${R}" fill="#ffe9e2"/>`:N.map((x,i)=>{const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,k=(i+.5)/n*360,sz=SZIN[n%4===1&&i===n-1?1:i%4];return`<path d="M200 200L${p(a)}A${R} ${R} 0 ${b-a>Math.PI?1:0} 1 ${p(b)}Z" fill="${sz}" stroke="#1f1b2e" stroke-width="4" stroke-linejoin="round"/><text transform="rotate(${k} 200 200) translate(200 ${n>7?98:92}) rotate(${n>5?-90:0})" text-anchor="middle" dominant-baseline="middle" font-family="Titan One,Rubik,sans-serif" font-size="${n>7?19:n>4?22:27}" fill="#1f1b2e">${esc(x.length>9?x.slice(0,8)+'…':x)}</text>`}).join('');
+  $('porget').disabled=n<2;if(n<2)$('ki').innerHTML='<small>Legalább két név kell, egyedül nincs min vitatkozni.</small>';else if(!nyert)$('ki').textContent=''}
+$('nevek').oninput=()=>{nyert='';S.nevek=$('nevek').value;ment();$('ki').textContent='';kerek()};
+const VEG=['Nincs vita.','Fellebbezni nem lehet.','A tányér döntött.','A többiek hátradőlhetnek.','Marci már nagyon várja.','Marci szerint ez így igazságos.','Kezdd Marcival, ő ázik a legrégebben.'];
+const EGYUTT=['Marci együttérez.','Marci is pont ezt utálja.','Marci bólogat. Majdnem leborult.','Marci megért.'];let eg='';
+$('porget').onclick=()=>{const N=nevek(),i=vel(N.length),lassu=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=360-(i+.5)/N.length*360+(vel(61)-30)/100*360/N.length;
+  szog=Math.ceil(szog/360)*360+(lassu?0:1800)+cel;$('forgo').style.transform=`rotate(${szog}deg)`;$('porget').disabled=$('nevek').disabled=true;$('ki').textContent='Pörög…';
+  setTimeout(()=>{nyert=N[i];$('ki').innerHTML=`Ma ${esc(nyert)} mosogat.<small>${valassz(VEG)}</small>`;$('porget').disabled=$('nevek').disabled=false},lassu?0:3450)};
+
+document.querySelector('.tany').onclick=()=>$('porget').disabled||$('porget').click();
+
+/* vacsora */
+const KAJA=[['Bundás kenyér','Rántotta kolbásszal','Paprikás krumpli','Túrós tészta','Melegszendvics','Lecsó','Tojásos nokedli','Sajtos-tejfölös tészta','Gyors zöldségleves','Tortilla, amibe minden maradék belefér','Mákos tészta','Diós tészta','Grízes tészta','Krumplis tészta','Káposztás tészta','Carbonara','Pestós tészta','Tonhalas tészta','Paradicsomos tészta','Gombapaprikás','Rántott sajt','Rántott gomba','Görög saláta','Cézár saláta','Palacsinta','Spenótfőzelék tükörtojással','Zöldborsófőzelék','Tökfőzelék','Quesadilla','Gyros pitában','Csirke wokban, zöldséggel','Pirított rizs tojással','Virsli mustárral','Császármorzsa','Tejbegríz','Sonkás-sajtos omlett','Hot dog','Paradicsomleves sajtos pirítóssal','Tejszínes csirkemell','Avokádós pirítós','Csirkemáj hagymával','Kuszkusz sült zöldséggel','Tojáskrémes kenyér','Körözöttes kenyér','Zabkása, vacsorára is ér','Pizza, a telefonodból a leggyorsabb','Hideg vacsora, vagyis ami a hűtőben van'],['Rakott krumpli','Csirkepaprikás nokedlivel','Székelykáposzta','Húsleves','Bolognai tészta','Töltött paprika','Sült csirkecomb krumplival','Bableves','Házi pizza','Rakott karfiol','Töltött káposzta','Marhapörkölt','Gulyásleves','Halászlé','Lasagne','Rántott hús krumplisalátával','Brassói','Fasírt krumplipürével','Stefánia vagdalt','Rakott kel','Muszaka','Milánói makaróni','Töltött cukkini','Túrógombóc','Szilvás gombóc','Kacsacomb párolt káposztával','Jókai-bableves','Tárkonyos raguleves','Vadas zsemlegombóccal','Lencsefőzelék kolbásszal','Bácskai rizses hús','Chilis bab','Sült lazac zöldségekkel','Csirkecurry rizzsel','Házi hamburger','Zöldséges pite','Lángos','Csőben sült brokkoli','Tepsis krumpli kolbásszal','Slambuc','Dödölle','Sztrapacska','Borsóleves csipetkével','Káposztaleves','Gombás rizottó','Sütőtökkrémleves','Pacal, ha bátor vagy']];let kaja='';
+let volt=[];
+const enni=()=>{kaja=valassz(KAJA[S.ido].filter(x=>!volt.includes(x)),kaja);volt=[...volt,kaja].slice(-25);$('kaja').textContent=kaja;document.querySelectorAll('[data-ido]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ido===S.ido))};
+$('mas').onclick=enni;document.querySelectorAll('[data-ido]').forEach(b=>b.onclick=()=>{S.ido=+b.dataset.ido;ment();enni()});
+
+/* jelszó */
+const CSUNYA=/debi|kaki|pina|puna|kuki|buzi|pisi|nudi|naci|szar|geci|kuma|bubi|didi/i;
+const szo=()=>{let s;do{s=Array.from({length:2},()=>'bdfghklmnprstvz'[vel(15)]+'aeiou'[vel(5)]).join('')}while(CSUNYA.test(s));return s[0].toUpperCase()+s.slice(1)};
+const jelszo=()=>{$('jel').textContent=[szo(),szo(),szo(),szo()].join('-')+'-'+(10+vel(90))};
+$('ujjel').onclick=jelszo;
+$('jel').onclick=async()=>{const t=$('jel').textContent;try{await navigator.clipboard.writeText(t);toast('Másolva')}catch{const r=document.createRange();r.selectNodeContents($('jel'));getSelection().removeAllRanges();getSelection().addRange(r);let j=false;try{j=document.execCommand('copy')}catch{}toast(j?'Másolva':'Kijelöltem, másold ki kézzel')}};
+
+/* két névsor */
+const sor=t=>new Map(t.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>[s.toLocaleLowerCase('hu').replace(/\s+/g,' '),s]));
+function nevsor(){const A=sor($('la').value),B=sor($('lb').value),k=(X,Y)=>[...X].filter(([x])=>!Y.has(x)).map(([,s])=>esc(s)).join(', ');const a=k(A,B),b=k(B,A);
+  $('kul').innerHTML=!a&&!b?'A két lista egyforma.':(a?`<b>Csak az elsőben:</b> ${a}<br>`:'')+(b?`<b>Csak a másodikban:</b> ${b}`:'')}
+for(const i of['la','lb'])$(i).oninput=()=>{S[i]=$(i).value;ment();nevsor()};
+
+/* szavazás */
+const L=[['sorban állni','Erre nem lesz program, de együttérzek.'],['zoknit párosítani','A hiányzó felét én sem tudom megkeresni.'],['árlistát böngészni','Megmutatná, mi drágult.'],['fájlokat átnevezni','Százat egyszerre, egy szabály szerint.'],['ugyanazt az űrlapot kitölteni','Egyszer beírod, utána magától megy.'],['telefonon ügyet intézni','Legalább azt leírná, mit mondj.']];
+function lista(){
+  $('lista').innerHTML=S.sajat.map((s,i)=>`<div class="s"><div><p class="d">…${esc(s)}</p><small>Ezt te írtad. Marci együttérez.</small></div><button class="g v" data-torol="${i}">Törlöm</button></div>`).join('')
+    +L.map(([s,m],i)=>`<div class="s"><div><p class="d">…${s}</p><small>${m}</small></div><button class="g" data-sz="${i}" aria-pressed="${S.szav.includes(s)}">Én is!</button></div>`).join('');
+  const n=S.szav.length+S.sajat.length;$('elkuld').textContent=n?`Elküldöm Marcinak (${n})`:'Elküldöm Marcinak'}
+$('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.sz!==undefined){const s=L[d.sz][0];if(S.szav.includes(s))S.szav=S.szav.filter(x=>x!==s);else{S.szav=[...S.szav,s];eg=valassz(EGYUTT,eg);toast(eg)}}else S.sajat.splice(+d.torol,1);
+  ment();lista();if(d.sz!==undefined)document.querySelector(`[data-sz="${d.sz}"]`).focus()};
+
+/* az űrlap megnyitása, előre kitöltve */
+function urlap(adat,hova){
+  if(!URLAP){$(hova).textContent='Marci postaládája még zárva van. Nézz vissza pár nap múlva!';return}
+  const q=new URLSearchParams({usp:'pp_url'});
+  for(const[k,v]of adat)if(MEZO[k]&&v)q.append(MEZO[k],v);
+  const cim=URLAP+'?'+q,w=window.open(cim,'_blank');if(w)w.opener=null;
+  $(hova).innerHTML='Megnyílt az űrlap egy új lapon, ott nyomd meg a Küldés gombot. <a target="_blank" rel="noopener">Nem nyílt meg?</a>';
+  $(hova).querySelector('a').href=cim}
+$('elkuld').onclick=()=>{if(!S.szav.length&&!S.sajat.length){$('elkv').textContent='Előbb nyomj rá legalább egyre, vagy írd be fent a sajátodat.';return}
+  urlap([...S.szav.map(s=>['pipa',s]),['mas',S.sajat.join(', ')]],'elkv')};
+const VAN=[[/mosogat|edény|tányér/i,'#kesz','Arra már van valami, pörgesd meg lent!'],[/főz|vacsor|ebéd|enni/i,'#mas','Arra már van valami, kicsit lejjebb kapsz vacsorát.'],[/jelsz/i,'#ujjel','Arra már van valami, kicsit lejjebb kapsz jelszót.']];
+$('kuld').onsubmit=e=>{e.preventDefault();const t=$('mit').value.trim().replace(/^úgy utálok[\s.…]*/i,'').replace(/^[.…\s]+/,'');if(!t){$('kosz').textContent='Na, ki vele, biztos van valami.';$('mit').focus();return}
+  const v=VAN.find(([r])=>r.test(t));if(v){$('kosz').textContent=v[2];document.querySelector(v[1]).scrollIntoView({block:v[1]==='#kesz'?'start':'center'});$('mit').value='';return}
+  if(!S.sajat.includes(t))S.sajat=[t,...S.sajat].slice(0,20);ment();lista();$('mit').value='';$('kosz').textContent='Teljesen megértem. Felírtam lent a listára, onnan tudod elküldeni.'};
+$('ker').onsubmit=e=>{e.preventDefault();const t=$('uz').value.trim();if(!t){$('kerv').textContent='Írd le pár szóban, mi az, amitől megszabadulnál.';return}urlap([['munka',t.slice(0,1500)]],'kerv')};
+
+S.szav=S.szav.filter(x=>L.some(l=>l[0]===x));
+$('nevek').value=S.nevek;$('la').value=S.la;$('lb').value=S.lb;kerek();enni();jelszo();nevsor();lista();
+}
+</script>
+</body>
+</html>
