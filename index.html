@@ -161,7 +161,7 @@ footer .d{font-size:26px;margin-bottom:8px}
 <section id="nagy"><div class="w por"><div><h2>Ha nagyobb a baj</h2><p>Van valami a munkádban, amit minden héten kézzel csinálsz, és már a gondolatától is rosszul vagy? Készítek rá egy eszközt, ami a te táblázatodat ismeri.</p>
 <ol><li><b>Megmutatod</b>Leírod, mit csinálsz most. Kitalált adatokkal is jó, titkosat ne küldj.</li><li><b>Mondok egy árat</b>Előre megtudod, mennyibe kerül. Ha sok, nem történt semmi.</li><li><b>Kipróbálod, aztán fizetsz</b>Csak akkor, ha tényleg megszabadultál tőle.</li></ol></div>
 <form id="ker"><div class="koz"><svg viewBox="0 0 420 556" aria-hidden="true"><use href="#marci"/><path d="M126 424l84 24 84-24v38l-84-6-84 6z" fill="#fff" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/><path d="M190 440h40l8 22-10 8 22 56-40 26-40-26 22-56-10-8z" fill="#2650cf" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/></svg><p><b class="d">Kozma úr átveszi az ügyet.</b>Ugyanaz a lábas, csak itt nyakkendőben.</p></div><label>Mit utálsz csinálni a munkádban?<textarea id="uz" placeholder="Minden hónapban két árlistát kell összenéznem…"></textarea></label><button class="g">Szabadíts meg tőle!</button><p style="font-size:15px;color:var(--soft)">Egy Google-űrlapon folytatod, ott add meg, hova válaszoljak.</p><p id="kerv" role="status"></p></form></div></section>
-<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><p>Amit a sorsolóba és a névsorokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. v2026.12.24.6</p></div></footer>
+<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><p>Amit a sorsolóba és a névsorokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.24.7</p></div></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -180,13 +180,17 @@ const KULCS='ugyutalok';try{Object.assign(S,JSON.parse(localStorage.getItem(KULC
 const ment=()=>{try{localStorage.setItem(KULCS,JSON.stringify(S))}catch{}};
 let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1400)};
 
+/* látogatószámláló (GoatCounter): csak azt küldi el, MELYIK gombot nyomták meg, azt soha, hogy mit írtak be */
+const jelzett=new Set;
+function szamol(mi,cim){if(jelzett.has(mi))return;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:mi,title:cim,event:true});jelzett.add(mi)}}catch{}}
+
 /* morcos lábas */
 const MORG=['Nem én kezdtem.','Már megint én?','Áztass be holnapig!','Nem én ettem!','Jó, de ki töröl el?','Tegnap is én voltam!','Ez nem kosz, ez patina.','Az a villa nem is az enyém.','Te főztél, én szenvedek.','Holnapot mondtál. Tegnap.','Mosogatógép? Az unokatesóm.','Kapard, de csak szépen!','Ne nézz így, te hagytál itt.','Még egy tányér, és borulok.','Én csak ázom, és kész.','Székelykáposzta volt, látszik?'];
 {const d=new Date;if(d.getMonth()===11&&d.getDate()>=24&&d.getDate()<=26)MORG.push('Ünnep van? Nekem ez műszak.','Halászlé, bejgli, aztán én.','A bejglis tálcát se felejtsd!')}
 let mo='',eddig=[];
 function mond(t){let a=[t];if(t.length>17){const k=[...t].map((c,i)=>c===' '?i:-1).filter(i=>i>0).sort((x,y)=>Math.abs(x-t.length/2)-Math.abs(y-t.length/2))[0];if(k)a=[t.slice(0,k),t.slice(k+1)]}
   $('szo').innerHTML=a.map((x,i)=>`<tspan x="118" y="${a.length>1?41+i*23:52}">${esc(x)}</tspan>`).join('')}
-$('edeny').onclick=()=>{mo=valassz(MORG.filter(x=>!eddig.includes(x)),mo);eddig=[...eddig,mo].slice(-9);mond(mo);$('edeny').classList.toggle('m')};
+$('edeny').onclick=()=>{szamol('marci-beszol','Marcira kattintott');mo=valassz(MORG.filter(x=>!eddig.includes(x)),mo);eddig=[...eddig,mo].slice(-9);mond(mo);$('edeny').classList.toggle('m')};
 addEventListener('pointermove',e=>{const r=$('edeny').getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/300)),y=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.7)/300));$('p1').setAttribute('transform',`translate(${x*9} ${y*7})`);$('p2').setAttribute('transform',`translate(${x*9} ${y*7})`)});
 
 /* sorsoló */
@@ -198,7 +202,7 @@ function kerek(){const N=nevek(),n=N.length,R=168,p=a=>[200+R*Math.sin(a),200-R*
 $('nevek').oninput=()=>{nyert='';S.nevek=$('nevek').value;ment();$('ki').textContent='';kerek()};
 const VEG=['Nincs vita.','Fellebbezni nem lehet.','A tányér döntött.','A többiek hátradőlhetnek.','Marci már nagyon várja.','Marci szerint ez így igazságos.','Kezdd Marcival, ő ázik a legrégebben.'];
 const EGYUTT=['Marci együttérez.','Marci is pont ezt utálja.','Marci bólogat. Majdnem leborult.','Marci megért.'];let eg='';
-$('porget').onclick=()=>{const N=nevek(),i=vel(N.length),lassu=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=360-(i+.5)/N.length*360+(vel(61)-30)/100*360/N.length;
+$('porget').onclick=()=>{szamol('kerek','Megpörgette a kereket');const N=nevek(),i=vel(N.length),lassu=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=360-(i+.5)/N.length*360+(vel(61)-30)/100*360/N.length;
   szog=Math.ceil(szog/360)*360+(lassu?0:1800)+cel;$('forgo').style.transform=`rotate(${szog}deg)`;$('porget').disabled=$('nevek').disabled=true;$('ki').textContent='Pörög…';
   setTimeout(()=>{nyert=N[i];$('ki').innerHTML=`Ma ${esc(nyert)} mosogat.<small>${valassz(VEG)}</small>`;$('porget').disabled=$('nevek').disabled=false},lassu?0:3450)};
 
@@ -208,20 +212,20 @@ document.querySelector('.tany').onclick=()=>$('porget').disabled||$('porget').cl
 const KAJA=[['Bundás kenyér','Rántotta kolbásszal','Paprikás krumpli','Túrós tészta','Melegszendvics','Lecsó','Tojásos nokedli','Sajtos-tejfölös tészta','Gyors zöldségleves','Tortilla, amibe minden maradék belefér','Mákos tészta','Diós tészta','Grízes tészta','Krumplis tészta','Káposztás tészta','Carbonara','Pestós tészta','Tonhalas tészta','Paradicsomos tészta','Gombapaprikás','Rántott sajt','Rántott gomba','Görög saláta','Cézár saláta','Palacsinta','Spenótfőzelék tükörtojással','Zöldborsófőzelék','Tökfőzelék','Quesadilla','Gyros pitában','Csirke wokban, zöldséggel','Pirított rizs tojással','Virsli mustárral','Császármorzsa','Tejbegríz','Sonkás-sajtos omlett','Hot dog','Paradicsomleves sajtos pirítóssal','Tejszínes csirkemell','Avokádós pirítós','Csirkemáj hagymával','Kuszkusz sült zöldséggel','Tojáskrémes kenyér','Körözöttes kenyér','Zabkása, vacsorára is ér','Pizza, a telefonodból a leggyorsabb','Hideg vacsora, vagyis ami a hűtőben van'],['Rakott krumpli','Csirkepaprikás nokedlivel','Székelykáposzta','Húsleves','Bolognai tészta','Töltött paprika','Sült csirkecomb krumplival','Bableves','Házi pizza','Rakott karfiol','Töltött káposzta','Marhapörkölt','Gulyásleves','Halászlé','Lasagne','Rántott hús krumplisalátával','Brassói','Fasírt krumplipürével','Stefánia vagdalt','Rakott kel','Muszaka','Milánói makaróni','Töltött cukkini','Túrógombóc','Szilvás gombóc','Kacsacomb párolt káposztával','Jókai-bableves','Tárkonyos raguleves','Vadas zsemlegombóccal','Lencsefőzelék kolbásszal','Bácskai rizses hús','Chilis bab','Sült lazac zöldségekkel','Csirkecurry rizzsel','Házi hamburger','Zöldséges pite','Lángos','Csőben sült brokkoli','Tepsis krumpli kolbásszal','Slambuc','Dödölle','Sztrapacska','Borsóleves csipetkével','Káposztaleves','Gombás rizottó','Sütőtökkrémleves','Pacal, ha bátor vagy']];let kaja='';
 let volt=[];
 const enni=()=>{kaja=valassz(KAJA[S.ido].filter(x=>!volt.includes(x)),kaja);volt=[...volt,kaja].slice(-25);$('kaja').textContent=kaja;document.querySelectorAll('[data-ido]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ido===S.ido))};
-$('mas').onclick=enni;document.querySelectorAll('[data-ido]').forEach(b=>b.onclick=()=>{S.ido=+b.dataset.ido;ment();enni()});
+$('mas').onclick=()=>{szamol('vacsora','Vacsoraötletet kért');enni()};document.querySelectorAll('[data-ido]').forEach(b=>b.onclick=()=>{S.ido=+b.dataset.ido;ment();enni()});
 
 /* jelszó */
 const CSUNYA=/debi|kaki|pina|puna|kuki|buzi|pisi|nudi|naci|szar|geci|kuma|bubi|didi/i;
 const szo=()=>{let s;do{s=Array.from({length:2},()=>'bdfghklmnprstvz'[vel(15)]+'aeiou'[vel(5)]).join('')}while(CSUNYA.test(s));return s[0].toUpperCase()+s.slice(1)};
 const jelszo=()=>{$('jel').textContent=[szo(),szo(),szo(),szo()].join('-')+'-'+(10+vel(90))};
-$('ujjel').onclick=jelszo;
-$('jel').onclick=async()=>{const t=$('jel').textContent;try{await navigator.clipboard.writeText(t);toast('Másolva')}catch{const r=document.createRange();r.selectNodeContents($('jel'));getSelection().removeAllRanges();getSelection().addRange(r);let j=false;try{j=document.execCommand('copy')}catch{}toast(j?'Másolva':'Kijelöltem, másold ki kézzel')}};
+$('ujjel').onclick=()=>{szamol('jelszo','Jelszót kért');jelszo()};
+$('jel').onclick=async()=>{szamol('jelszo','Jelszót kért');const t=$('jel').textContent;try{await navigator.clipboard.writeText(t);toast('Másolva')}catch{const r=document.createRange();r.selectNodeContents($('jel'));getSelection().removeAllRanges();getSelection().addRange(r);let j=false;try{j=document.execCommand('copy')}catch{}toast(j?'Másolva':'Kijelöltem, másold ki kézzel')}};
 
 /* két névsor */
 const sor=t=>new Map(t.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>[s.toLocaleLowerCase('hu').replace(/\s+/g,' '),s]));
 function nevsor(){const A=sor($('la').value),B=sor($('lb').value),k=(X,Y)=>[...X].filter(([x])=>!Y.has(x)).map(([,s])=>esc(s)).join(', ');const a=k(A,B),b=k(B,A);
   $('kul').innerHTML=!a&&!b?'A két lista egyforma.':(a?`<b>Csak az elsőben:</b> ${a}<br>`:'')+(b?`<b>Csak a másodikban:</b> ${b}`:'')}
-for(const i of['la','lb'])$(i).oninput=()=>{S[i]=$(i).value;ment();nevsor()};
+for(const i of['la','lb'])$(i).oninput=()=>{szamol('nevsor','Névsort hasonlított össze');S[i]=$(i).value;ment();nevsor()};
 
 /* szavazás */
 const L=[['sorban állni','Erre nem lesz program, de együttérzek.'],['zoknit párosítani','A hiányzó felét én sem tudom megkeresni.'],['árlistát böngészni','Megmutatná, mi drágult.'],['fájlokat átnevezni','Százat egyszerre, egy szabály szerint.'],['ugyanazt az űrlapot kitölteni','Egyszer beírod, utána magától megy.'],['telefonon ügyet intézni','Legalább azt leírná, mit mondj.']];
@@ -230,7 +234,7 @@ function lista(){
     +L.map(([s,m],i)=>`<div class="s"><div><p class="d">…${s}</p><small>${m}</small></div><button class="g" data-sz="${i}" aria-pressed="${S.szav.includes(s)}">Én is!</button></div>`).join('');
   const n=S.szav.length+S.sajat.length;$('elkuld').textContent=n?`Elküldöm Marcinak (${n})`:'Elküldöm Marcinak'}
 $('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.sz!==undefined){const s=L[d.sz][0];if(S.szav.includes(s))S.szav=S.szav.filter(x=>x!==s);else{S.szav=[...S.szav,s];eg=valassz(EGYUTT,eg);toast(eg)}}else S.sajat.splice(+d.torol,1);
+  if(d.sz!==undefined){const s=L[d.sz][0];if(S.szav.includes(s))S.szav=S.szav.filter(x=>x!==s);else{szamol('en-is','Rányomott, hogy Én is!');S.szav=[...S.szav,s];eg=valassz(EGYUTT,eg);toast(eg)}}else S.sajat.splice(+d.torol,1);
   ment();lista();if(d.sz!==undefined)document.querySelector(`[data-sz="${d.sz}"]`).focus()};
 
 /* az űrlap megnyitása, előre kitöltve */
@@ -242,16 +246,18 @@ function urlap(adat,hova){
   $(hova).innerHTML='Megnyílt az űrlap egy új lapon, ott nyomd meg a Küldés gombot. <a target="_blank" rel="noopener">Nem nyílt meg?</a>';
   $(hova).querySelector('a').href=cim}
 $('elkuld').onclick=()=>{if(!S.szav.length&&!S.sajat.length){$('elkv').textContent='Előbb nyomj rá legalább egyre, vagy írd be fent a sajátodat.';return}
-  urlap([...S.szav.map(s=>['pipa',s]),['mas',S.sajat.join(', ')]],'elkv')};
+  szamol('elkuldom','Elküldöm Marcinak');urlap([...S.szav.map(s=>['pipa',s]),['mas',S.sajat.join(', ')]],'elkv')};
 const VAN=[[/mosogat|edény|tányér/i,'#kesz','Arra már van valami, pörgesd meg lent!'],[/főz|vacsor|ebéd|enni/i,'#mas','Arra már van valami, kicsit lejjebb kapsz vacsorát.'],[/jelsz/i,'#ujjel','Arra már van valami, kicsit lejjebb kapsz jelszót.']];
 $('kuld').onsubmit=e=>{e.preventDefault();const t=$('mit').value.trim().replace(/^úgy utálok[\s.…]*/i,'').replace(/^[.…\s]+/,'');if(!t){$('kosz').textContent='Na, ki vele, biztos van valami.';$('mit').focus();return}
+  szamol('kimondom','Beírta, mit utál');
   const v=VAN.find(([r])=>r.test(t));if(v){$('kosz').textContent=v[2];document.querySelector(v[1]).scrollIntoView({block:v[1]==='#kesz'?'start':'center'});$('mit').value='';return}
   if(!S.sajat.includes(t))S.sajat=[t,...S.sajat].slice(0,20);ment();lista();$('mit').value='';$('kosz').textContent='Teljesen megértem. Felírtam lent a listára, onnan tudod elküldeni.'};
-$('ker').onsubmit=e=>{e.preventDefault();const t=$('uz').value.trim();if(!t){$('kerv').textContent='Írd le pár szóban, mi az, amitől megszabadulnál.';return}urlap([['munka',t.slice(0,1500)]],'kerv')};
+$('ker').onsubmit=e=>{e.preventDefault();const t=$('uz').value.trim();if(!t){$('kerv').textContent='Írd le pár szóban, mi az, amitől megszabadulnál.';return}szamol('kozma-ur','Kozma úrnak írt');urlap([['munka',t.slice(0,1500)]],'kerv')};
 
 S.szav=S.szav.filter(x=>L.some(l=>l[0]===x));
 $('nevek').value=S.nevek;$('la').value=S.la;$('lb').value=S.lb;kerek();enni();jelszo();nevsor();lista();
 }
 </script>
+<script data-goatcounter="https://ugyutalok.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
