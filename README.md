@@ -7,7 +7,7 @@ Vicces oldal azokról a dolgokról, amiket mindenki utál csinálni. Házigazda:
 ## Mi micsoda
 
 - `index.html`: maga az oldal, egyetlen fájlban
-- `ikon.svg`: a kis ikon a böngészőfülön
+- `ikon.png`: a kis ikon a böngészőfülön és a Google-találatban, `ikon-180.png`: iPhone kezdőképernyő, `ikon.svg`: az eredeti rajz
 - `marci.png`: ezt mutatja a Facebook, ha valaki megosztja a linket
 - `betuk/`: a betűtípusok (Titan One és Rubik, SIL Open Font License)
 
