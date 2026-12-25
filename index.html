@@ -165,7 +165,7 @@ footer .d{font-size:26px;margin-bottom:8px}
 <section id="nagy"><div class="w por"><div><h2>Ha nagyobb a baj</h2><p>Van valami a munkádban, amit minden héten kézzel csinálsz, és már a gondolatától is rosszul vagy? Készítek rá egy eszközt, ami a te táblázatodat ismeri.</p>
 <ol><li><b>Megmutatod</b>Leírod, mit csinálsz most. Kitalált adatokkal is jó, titkosat ne küldj.</li><li><b>Mondok egy árat</b>Előre megtudod, mennyibe kerül. Ha sok, nem történt semmi.</li><li><b>Kipróbálod, aztán fizetsz</b>Csak akkor, ha tényleg megszabadultál tőle.</li></ol></div>
 <form id="ker"><div class="koz"><svg viewBox="0 0 420 556" aria-hidden="true"><use href="#marci"/><path d="M126 424l84 24 84-24v38l-84-6-84 6z" fill="#fff" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/><path d="M190 440h40l8 22-10 8 22 56-40 26-40-26 22-56-10-8z" fill="#2650cf" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/></svg><p><b class="d">Kozma úr átveszi az ügyet.</b>Ugyanaz a lábas, csak itt nyakkendőben.</p></div><label>Mit utálsz csinálni a munkádban?<textarea id="uz" placeholder="Minden hónapban két árlistát kell összenéznem…"></textarea></label><button class="g">Szabadíts meg tőle!</button><p style="font-size:15px;color:var(--soft)">Egy Google-űrlapon folytatod, ott add meg, hova válaszoljak.</p><p id="kerv" role="status"></p></form></div></section>
-<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><p>Amit a sorsolóba és a névsorokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.24.11</p></div></footer>
+<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><p>Amit a sorsolóba és a névsorokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.25.1</p></div></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -199,7 +199,13 @@ addEventListener('pointermove',e=>{const r=$('edeny').getBoundingClientRect(),x=
 
 /* sorsoló */
 let szog=0,nyert='';const SZIN=['#ffd02e','#ffe9e2','#bfe5f8','#fff3c4'];
-const nevek=()=>[...new Set($('nevek').value.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean))].slice(0,12);
+/* egy név egy szelet, akkor is, ha többször írják be, kis- vagy nagybetűvel */
+function nevszam(){const m=new Map;for(const x of $('nevek').value.split(/[,;\n]+/)){const t=x.trim(),k=t.toLocaleLowerCase('hu');if(t)m.set(k,{nev:m.get(k)?.nev??t,db:(m.get(k)?.db??0)+1})}return[...m.values()]}
+const nevek=()=>nevszam().map(x=>x.nev).slice(0,12);
+/* Marci észreveszi a csalást */
+const HANY=['','','kétszer','háromszor','négyszer','ötször','hatszor','hétszer','nyolcszor','kilencszer','tízszer'];
+function csalas(ny){const t=nevszam().filter(x=>x.db>1).sort((a,b)=>b.db-a.db),x=t.find(x=>x.nev===ny)||t[0];if(!x)return'';
+  return`${esc(x.nev)} ${HANY[x.db]||'ennyiszer'}? `+(x.nev===ny?valassz(['Egyszer is elég lett volna.','Pedig egyszer is rá jött volna ki.']):valassz(['Láttam ám. Egynek számít.','Szép próbálkozás. Egynek számít.','Lábas vagyok, nem vak. Egynek számít.']))}
 function kerek(){const N=nevek(),n=N.length,R=168,p=a=>[200+R*Math.sin(a),200-R*Math.cos(a)].map(x=>x.toFixed(1)).join(' ');
   $('forgo').innerHTML=n<2?`<circle cx="200" cy="200" r="${R}" fill="#ffe9e2"/>`:N.map((x,i)=>{const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,k=(i+.5)/n*360,sz=SZIN[n%4===1&&i===n-1?1:i%4];return`<path d="M200 200L${p(a)}A${R} ${R} 0 ${b-a>Math.PI?1:0} 1 ${p(b)}Z" fill="${sz}" stroke="#1f1b2e" stroke-width="4" stroke-linejoin="round"/><text transform="rotate(${k} 200 200) translate(200 ${n>7?98:92}) rotate(${n>5?-90:0})" text-anchor="middle" dominant-baseline="middle" font-family="Titan One,Rubik,sans-serif" font-size="${n>7?19:n>4?22:27}" fill="#1f1b2e">${esc(x.length>9?x.slice(0,8)+'…':x)}</text>`}).join('');
   $('porget').disabled=n<2;if(n<2)$('ki').innerHTML='<small>Legalább két név kell, egyedül nincs min vitatkozni.</small>';else if(!nyert)$('ki').textContent=''}
@@ -208,7 +214,7 @@ const VEG=['Nincs vita.','Fellebbezni nem lehet.','A tányér döntött.','A tö
 const EGYUTT=['Marci együttérez.','Marci is pont ezt utálja.','Marci bólogat. Majdnem leborult.','Marci megért.'];let eg='';
 $('porget').onclick=()=>{szamol('kerek','Megpörgette a kereket');const N=nevek(),i=vel(N.length),lassu=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=360-(i+.5)/N.length*360+(vel(61)-30)/100*360/N.length;
   szog=Math.ceil(szog/360)*360+(lassu?0:1800)+cel;$('forgo').style.transform=`rotate(${szog}deg)`;$('porget').disabled=$('nevek').disabled=true;$('ki').textContent='Pörög…';
-  setTimeout(()=>{nyert=N[i];$('ki').innerHTML=`Ma ${esc(nyert)} mosogat.<small>${valassz(VEG)}</small>`;$('porget').disabled=$('nevek').disabled=false},lassu?0:3450)};
+  setTimeout(()=>{nyert=N[i];$('ki').innerHTML=`Ma ${esc(nyert)} mosogat.<small>${csalas(nyert)||valassz(VEG)}</small>`;$('porget').disabled=$('nevek').disabled=false},lassu?0:3450)};
 
 document.querySelector('.tany').onclick=()=>$('porget').disabled||$('porget').click();
 
