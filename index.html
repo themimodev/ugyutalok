@@ -210,15 +210,19 @@ Tomi</textarea></label></div><p id="kul" role="status"></p><a class="also" href=
 .koz{background:var(--y);margin:0 calc(-1*clamp(18px,3vw,28px)) 4px;padding:14px clamp(18px,3vw,28px) 0;display:flex;gap:16px;align-items:center}.koz svg{width:128px;flex:none;display:block}.koz p{margin:0 0 12px}.koz b{display:block;font-size:22px;font-weight:400;line-height:1.15;margin-bottom:6px}
 #nagy form label{font-weight:500}#nagy form textarea{height:130px;margin-top:6px;resize:vertical}#nagy form input{margin-top:6px}
 footer{background:var(--ink);color:#fff;padding-block:28px;font-size:15px}
-footer .d{font-size:26px;margin-bottom:8px}
+footer .d{font-size:26px;margin-bottom:8px}footer .w>p:last-child{padding-right:62px}
 footer a{display:inline-block;padding:10px 0;margin-bottom:6px;color:var(--y);font-size:18px;font-weight:600;text-underline-offset:4px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid #fff;padding:9px 18px;border-radius:10px;font-weight:500;opacity:0;transition:opacity .15s;pointer-events:none}
 #toast.on{opacity:1}
+#fel{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;width:52px;height:52px;padding:0;border:3px solid var(--ink);border-radius:50%;background:var(--y);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+#fel svg{width:24px;height:24px;display:block}#fel:active{transform:translateY(-3px)}
+body:has(input:focus,textarea:focus) #fel{display:none}
 </style>
 <section id="nagy"><div class="w por"><div><h2>Ha nagyobb a baj</h2><p>Van valami a munkádban, amit minden héten kézzel csinálsz, és már a gondolatától is rosszul vagy? Készítek rá egy eszközt, ami a te táblázatodat ismeri.</p>
 <ol><li><b>Megmutatod</b>Leírod, mit csinálsz most. Kitalált adatokkal is jó, titkosat ne küldj.</li><li><b>Mondok egy árat</b>Előre megtudod, mennyibe kerül. Ha sok, nem történt semmi.</li><li><b>Kipróbálod, aztán fizetsz</b>Csak akkor, ha tényleg megszabadultál tőle.</li></ol></div>
 <form id="ker"><div class="koz"><svg viewBox="0 0 420 556" aria-hidden="true"><use href="#marci"/><path d="M126 424l84 24 84-24v38l-84-6-84 6z" fill="#fff" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/><path d="M190 440h40l8 22-10 8 22 56-40 26-40-26 22-56-10-8z" fill="#2650cf" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/></svg><p><b class="d">Kozma úr átveszi az ügyet.</b>Ugyanaz a lábas, csak itt nyakkendőben.</p></div><label>Mit utálsz csinálni a munkádban?<textarea id="uz" placeholder="Minden hónapban két árlistát kell összenéznem…"></textarea></label><button class="g">Szabadíts meg tőle!</button><p style="font-size:15px;color:var(--soft)">Egy Google-űrlapon folytatod, ott add meg, hova válaszoljak.</p><p id="kerv" role="status"></p></form></div></section>
-<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><a id="fb" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a><p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.30.3</p></div></footer>
+<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><a id="fb" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a><p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.30.4</p></div></footer>
+<button id="fel" aria-label="Vissza az oldal tetejére" title="Vissza a tetejére" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 11.500L12 3.500l8 8" fill="none" stroke="#1f1b2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="lap" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 
@@ -241,6 +245,10 @@ let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');c
 /* látogatószámláló (GoatCounter): csak azt küldi el, MELYIK gombot nyomták meg, azt soha, hogy mit írtak be */
 const jelzett=new Set;
 function szamol(mi,cim){if(jelzett.has(mi))return;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:mi,title:cim,event:true});jelzett.add(mi)}}catch{}}
+
+/* nyíl a tetejére: akkor látszik, ha a sárga rész már elgurult */
+const felfigyel=new IntersectionObserver(([e])=>{$('fel').hidden=e.isIntersecting});felfigyel.observe($('fent'));
+$('fel').onclick=()=>{scrollTo({top:0});mond('Na, visszajöttél.')};
 
 /* morcos lábas */
 const MORG=['Nem én kezdtem.','Már megint én?','Áztass be holnapig!','Nem én ettem!','Jó, de ki töröl el?','Tegnap is én voltam!','Ez nem kosz, ez patina.','Az a villa nem is az enyém.','Te főztél, én szenvedek.','Holnapot mondtál. Tegnap.','Mosogatógép? Az unokatesóm.','Kapard, de csak szépen!','Ne nézz így, te hagytál itt.','Még egy tányér, és borulok.','Én csak ázom, és kész.','Székelykáposzta volt, látszik?'];
