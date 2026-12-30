@@ -212,7 +212,7 @@ Tomi</textarea></label></div><p id="kul" role="status"></p><a class="also" href=
 footer{background:var(--ink);color:#fff;padding-block:28px;font-size:15px}
 footer .d{font-size:26px;margin-bottom:8px}footer .w>p:last-child{padding-right:62px}
 footer a{display:inline-block;padding:10px 0;margin-bottom:6px;color:var(--y);font-size:18px;font-weight:600;text-underline-offset:4px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid #fff;padding:9px 18px;border-radius:10px;font-weight:500;opacity:0;transition:opacity .15s;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid #fff;padding:9px 18px;border-radius:10px;font-weight:500;opacity:0;transition:opacity .15s;pointer-events:none;z-index:4;width:max-content;max-width:min(92vw,440px);text-align:center}
 #toast.on{opacity:1}
 #fel{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;width:52px;height:52px;padding:0;border:3px solid var(--ink);border-radius:50%;background:var(--y);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 #fel svg{width:24px;height:24px;display:block}#fel:active{transform:translateY(-3px)}
@@ -221,7 +221,7 @@ body:has(input:focus,textarea:focus) #fel{display:none}
 <section id="nagy"><div class="w por"><div><h2>Ha nagyobb a baj</h2><p>Van valami a munkádban, amit minden héten kézzel csinálsz, és már a gondolatától is rosszul vagy? Készítek rá egy eszközt, ami a te táblázatodat ismeri.</p>
 <ol><li><b>Megmutatod</b>Leírod, mit csinálsz most. Kitalált adatokkal is jó, titkosat ne küldj.</li><li><b>Mondok egy árat</b>Előre megtudod, mennyibe kerül. Ha sok, nem történt semmi.</li><li><b>Kipróbálod, aztán fizetsz</b>Csak akkor, ha tényleg megszabadultál tőle.</li></ol></div>
 <form id="ker"><div class="koz"><svg viewBox="0 0 420 556" aria-hidden="true"><use href="#marci"/><path d="M126 424l84 24 84-24v38l-84-6-84 6z" fill="#fff" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/><path d="M190 440h40l8 22-10 8 22 56-40 26-40-26 22-56-10-8z" fill="#2650cf" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/></svg><p><b class="d">Kozma úr átveszi az ügyet.</b>Ugyanaz a lábas, csak itt nyakkendőben.</p></div><label>Mit utálsz csinálni a munkádban?<textarea id="uz" placeholder="Minden hónapban két árlistát kell összenéznem…"></textarea></label><button class="g">Szabadíts meg tőle!</button><p style="font-size:15px;color:var(--soft)">Egy Google-űrlapon folytatod, ott add meg, hova válaszoljak.</p><p id="kerv" role="status"></p></form></div></section>
-<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><a id="fb" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a><p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.30.9</p></div></footer>
+<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><a id="fb" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a><p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.30.10</p></div></footer>
 <button id="fel" aria-label="Vissza az oldal tetejére" title="Vissza a tetejére" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 11.500L12 3.500l8 8" fill="none" stroke="#1f1b2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="lap" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
@@ -240,7 +240,7 @@ const valassz=(t,ne)=>{const u=t.filter(x=>x!==ne);return u[vel(u.length)]};
 let S={nevek:$('nevek').value,szav:[],sajat:[],la:$('la').value,lb:$('lb').value,ido:0};
 const KULCS='ugyutalok';try{Object.assign(S,JSON.parse(localStorage.getItem(KULCS)||'{}'))}catch{}
 const ment=()=>{try{localStorage.setItem(KULCS,JSON.stringify(S))}catch{}};
-let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1400)};
+let tt;const toast=(s,ido=1400)=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),ido)};
 
 /* látogatószámláló (GoatCounter): csak azt küldi el, MELYIK gombot nyomták meg, azt soha, hogy mit írtak be */
 const jelzett=new Set;
@@ -347,7 +347,9 @@ ${bl(2,'Apróság','Ami havonta előjön, de nem fér bele a heti bevásárlásb
 ${bl(3,'Érintetlen','A nagyobb rész. Ez a félretett, ehhez nem nyúlsz.',eb(z.er))}${bl(4,'Szabad','Egy kisebb összeg, ha kell valami.',eb(z.sza))}
 <p class="lb"><span>A 3. és a 4. boríték együtt pont annyi, amennyit szétoszthatsz.</span><b>ugyutalok.hu</b></p>`}
 let vege=()=>{};function nyomtat(k){vege();lap(k);szamol('boritek-nyomtat','Kinyomtatta a borítékos lapot');const st=document.createElement('style');st.textContent='@page{size:A4;margin:0}';document.head.append(st);document.body.classList.add('csaklap');
-  vege=()=>{document.body.classList.remove('csaklap');st.remove()};addEventListener('afterprint',vege,{once:true});try{print()}catch{vege()}}
+  vege=()=>{document.body.classList.remove('csaklap');st.remove()};addEventListener('afterprint',vege,{once:true});try{print()}catch{vege()}
+  /* ha nem jön ki a pénz, itt se viccel */
+  const h=k&&szamit().oszt<0?'Tedd ki a hűtőre, és nézzük meg, miből lehet lejjebb.':'Tedd ki a hűtőre. Belül úgyse lesz mit nézni.';penzszo(h);const hol=$('bszo').getBoundingClientRect();if(hol.bottom<0||hol.top>innerHeight)toast(h,5000)}
 $('nyomt').onclick=()=>nyomtat(true);$('nyomu').onclick=()=>nyomtat(false);
 
 /* szavazás */
