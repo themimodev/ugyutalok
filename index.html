@@ -221,7 +221,7 @@ body:has(input:focus,textarea:focus) #fel{display:none}
 <section id="nagy"><div class="w por"><div><h2>Ha nagyobb a baj</h2><p>Van valami a munkádban, amit minden héten kézzel csinálsz, és már a gondolatától is rosszul vagy? Készítek rá egy eszközt, ami a te táblázatodat ismeri.</p>
 <ol><li><b>Megmutatod</b>Leírod, mit csinálsz most. Kitalált adatokkal is jó, titkosat ne küldj.</li><li><b>Mondok egy árat</b>Előre megtudod, mennyibe kerül. Ha sok, nem történt semmi.</li><li><b>Kipróbálod, aztán fizetsz</b>Csak akkor, ha tényleg megszabadultál tőle.</li></ol></div>
 <form id="ker"><div class="koz"><svg viewBox="0 0 420 556" aria-hidden="true"><use href="#marci"/><path d="M126 424l84 24 84-24v38l-84-6-84 6z" fill="#fff" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/><path d="M190 440h40l8 22-10 8 22 56-40 26-40-26 22-56-10-8z" fill="#2650cf" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/></svg><p><b class="d">Kozma úr átveszi az ügyet.</b>Ugyanaz a lábas, csak itt nyakkendőben.</p></div><label>Mit utálsz csinálni a munkádban?<textarea id="uz" placeholder="Minden hónapban két árlistát kell összenéznem…"></textarea></label><button class="g">Szabadíts meg tőle!</button><p style="font-size:15px;color:var(--soft)">Egy Google-űrlapon folytatod, ott add meg, hova válaszoljak.</p><p id="kerv" role="status"></p></form></div></section>
-<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><a id="fb" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a><p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2026.12.30.10</p></div></footer>
+<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><a id="fb" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a><p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2027.01.01.1</p></div></footer>
 <button id="fel" aria-label="Vissza az oldal tetejére" title="Vissza a tetejére" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 11.500L12 3.500l8 8" fill="none" stroke="#1f1b2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="lap" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
@@ -232,7 +232,10 @@ body:has(input:focus,textarea:focus) #fel{display:none}
    URLAP: az űrlap teljes címe, a végén /viewform
    MEZO:  a kérdések azonosítói az „Előre kitöltött link” alapján (entry.123456) */
 const URLAP='https://docs.google.com/forms/d/e/1FAIpQLSetJHoDHkALExOJx3AVHdC_Hm-yrLQxb_QEECCxAR1wAUb4gg/viewform';
-const MEZO={pipa:'entry.317680449',mas:'entry.1188541612',munka:'entry.1751137391'};
+const MEZO={pipa:'entry.317680449',mas:'entry.1188541612'};
+/* Kozma úr külön űrlapja */
+const KOZMA='https://docs.google.com/forms/d/e/1FAIpQLSf3oFJD_Q4NkM5YCcxXnitFW-fPsNnPbqeKzYYuBgCBg6wM-g/viewform';
+const KMEZO={munka:'entry.1186044605'};
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const vel=n=>{const m=Math.floor(2**32/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
@@ -364,12 +367,12 @@ $('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
   ment();lista();if(d.sz!==undefined)document.querySelector(`[data-sz="${d.sz}"]`).focus()};
 
 /* az űrlap megnyitása, előre kitöltve */
-function urlap(adat,hova){
-  if(!URLAP){$(hova).textContent='Marci postaládája még zárva van. Nézz vissza pár nap múlva!';return}
+function urlap(adat,hova,cel=URLAP,mezo=MEZO,mit='ott nyomd meg a Küldés gombot'){
+  if(!cel){$(hova).textContent='Marci postaládája még zárva van. Nézz vissza pár nap múlva!';return}
   const q=new URLSearchParams({usp:'pp_url'});
-  for(const[k,v]of adat)if(MEZO[k]&&v)q.append(MEZO[k],v);
-  const cim=URLAP+'?'+q,w=window.open(cim,'_blank');if(w)w.opener=null;
-  $(hova).innerHTML='Megnyílt az űrlap egy új lapon, ott nyomd meg a Küldés gombot. <a target="_blank" rel="noopener">Nem nyílt meg?</a>';
+  for(const[k,v]of adat)if(mezo[k]&&v)q.append(mezo[k],v);
+  const cim=cel+'?'+q,w=window.open(cim,'_blank');if(w)w.opener=null;
+  $(hova).innerHTML='Megnyílt az űrlap egy új lapon, '+mit+'. <a target="_blank" rel="noopener">Nem nyílt meg?</a>';
   $(hova).querySelector('a').href=cim}
 $('elkuld').onclick=()=>{if(!S.szav.length&&!S.sajat.length){$('elkv').textContent='Előbb nyomj rá legalább egyre, vagy írd be fent a sajátodat.';return}
   szamol('elkuldom','Elküldöm Marcinak');const uj=S.szav.filter(s=>L.some(([x,,u])=>x===s&&u));urlap([...S.szav.filter(s=>!uj.includes(s)).map(s=>['pipa',s]),['mas',[...uj,...S.sajat].join(', ')]],'elkv')};
@@ -388,7 +391,7 @@ $('kuld').onsubmit=e=>{e.preventDefault();const t=kis($('mit').value.trim().repl
   szamol('kimondom','Beírta, mit utál');
   const v=VAN.find(([r])=>r.test(t));if(v){$('kosz').textContent=v[2];document.querySelector(v[1]).scrollIntoView({block:/^#(kesz|boritek)$/.test(v[1])?'start':'center'});$('mit').value='';return}
   if(!S.sajat.includes(t))S.sajat=[t,...S.sajat].slice(0,20);ment();lista();$('mit').value='';  $('kosz').innerHTML='<b>'+poen(t)+'</b>Felírtam lent a listára, onnan tudod elküldeni.';mond('Na, ezt én is.');$('edeny').classList.toggle('m')};
-$('ker').onsubmit=e=>{e.preventDefault();const t=$('uz').value.trim();if(!t){$('kerv').textContent='Írd le pár szóban, mi az, amitől megszabadulnál.';return}szamol('kozma-ur','Kozma úrnak írt');urlap([['munka',t.slice(0,1500)]],'kerv')};
+$('ker').onsubmit=e=>{e.preventDefault();const t=$('uz').value.trim();if(!t){$('kerv').textContent='Írd le pár szóban, mi az, amitől megszabadulnál.';return}szamol('kozma-ur','Kozma úrnak írt');urlap([['munka',t.slice(0,1500)]],'kerv',KOZMA,KMEZO,'írd be, hova válaszoljak, és nyomd meg a Küldést')};
 
 S.szav=S.szav.filter(x=>L.some(l=>l[0]===x));S.sajat=[...new Set(S.sajat.map(kis))];
 $('nevek').value=S.nevek;$('la').value=S.la;$('lb').value=S.lb;kerek();enni();jelszo();nevsor();lista();rajzol();penzszo('Üres hűtő, üres lábas. Nekem csendes nap, neked nem annyira.');

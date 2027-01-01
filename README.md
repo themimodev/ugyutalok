@@ -13,4 +13,4 @@ Vicces oldal azokról a dolgokról, amiket mindenki utál csinálni. Házigazda:
 
 ## A Google-űrlap bekötése
 
-Az `index.html` szkriptjének elején van a `BEÁLLÍTÁS` rész. Oda kell beírni az űrlap címét (`URLAP`) és a kérdések azonosítóit (`MEZO`).
+Az `index.html` szkriptjének elején van a `BEÁLLÍTÁS` rész. Oda kell beírni az űrlap címét (`URLAP`) és a kérdések azonosítóit (`MEZO`). Kozma úrnak külön űrlapja van, annak a címe a `KOZMA`, a kérdése a `KMEZO`.
