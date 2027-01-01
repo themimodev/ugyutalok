@@ -1,0 +1,1214 @@
+/*
+  Úgy utálok…, a kinézet
+
+  Ebben a fájlban csak az van, HOGY NÉZ KI az oldal.
+  Hogy mi van rajta, az az index.html, hogy mit csinál, az a program.js.
+
+  Így olvasd:
+    nav         a név magában: minden ilyen elem az oldalon
+    .gomb       ponttal: osztály, több elemnek is lehet (HTML-ben: class="gomb")
+    #fent       kettőskereszttel: egyetlen elem neve (HTML-ben: id="fent")
+    .a .b       szóközzel: olyan .b, ami egy .a belsejében van
+
+  Gyakori dolgok:
+    clamp(28px, 4.6vw, 44px)   legalább 28, legfeljebb 44, közte a képernyő szélességével nő
+    minmax(0, 1fr)             rácsban: egy egyenlő rész, de össze is mehet, ha kevés a hely
+    @media (max-width: 700px)  csak keskeny képernyőn (telefonon) érvényes
+*/
+
+/* ============================================================
+   ALAPOK: betűtípusok, színek, gombok, amit az egész oldal használ
+   ============================================================ */
+/* A betűk a saját betuk mappánkból jönnek. Kétfelé vannak vágva: az "ext" fájlban van az ő és az ű. */
+@font-face {
+  font-family: "Titan One";
+  font-weight: 400;
+  font-display: swap;
+  src: url(betuk/titan-one-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Titan One";
+  font-weight: 400;
+  font-display: swap;
+  src: url(betuk/titan-one-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02FF;
+}
+@font-face {
+  font-family: "Rubik";
+  font-weight: 400;
+  font-display: swap;
+  src: url(betuk/rubik-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Rubik";
+  font-weight: 400;
+  font-display: swap;
+  src: url(betuk/rubik-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02FF;
+}
+@font-face {
+  font-family: "Rubik";
+  font-weight: 500;
+  font-display: swap;
+  src: url(betuk/rubik-latin-500-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Rubik";
+  font-weight: 500;
+  font-display: swap;
+  src: url(betuk/rubik-latin-ext-500-normal.woff2) format("woff2");
+  unicode-range: U+0100-02FF;
+}
+@font-face {
+  font-family: "Rubik";
+  font-weight: 600;
+  font-display: swap;
+  src: url(betuk/rubik-latin-600-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Rubik";
+  font-weight: 600;
+  font-display: swap;
+  src: url(betuk/rubik-latin-ext-600-normal.woff2) format("woff2");
+  unicode-range: U+0100-02FF;
+}
+/* A színek egy helyen. Ha itt átírsz egyet, az egész oldalon megváltozik. */
+:root {
+  color-scheme: light;
+  --sarga: #ffd02e;
+  --tinta: #1f1b2e;
+  --kek: #2650cf;
+  --piros: #cb3420;
+  --feher: #fff;
+  --halvany: #5b566b;
+}
+/* A szélességbe a keret és a belső margó is beleszámít, így könnyebb számolni. */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--feher);
+  color: var(--tinta);
+  font:
+    17px/1.5 Rubik,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+/* A kövér, kerek betű: minden cím, és ami még úgy akar kinézni */
+h1,
+h2,
+h3,
+.cimbetu {
+  font-family: "Titan One", Rubik, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+}
+h2 {
+  font-size: clamp(28px, 4.6vw, 44px);
+}
+h3 {
+  font-size: 23px;
+}
+p {
+  margin: 0;
+}
+/* Középre húzza a szöveget, hogy nagy képernyőn se folyjon szét */
+.tartalom {
+  max-width: 1160px;
+  margin: auto;
+  padding-inline: max(18px, 4vw);
+}
+section {
+  padding-block: clamp(40px, 6vw, 76px);
+}
+/* A böngésző alapból más betűt adna a gombokhoz és a mezőkhöz */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+input,
+textarea {
+  width: 100%;
+  border: 3px solid var(--tinta);
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 14px;
+  min-height: 48px;
+}
+/* A gomb. A "gomb vilagos" ugyanez, csak fehérben. */
+.gomb {
+  cursor: pointer;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 3px solid var(--tinta);
+  border-radius: 12px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.1s;
+}
+.gomb:active {
+  transform: translateY(2px);
+}
+.gomb.vilagos {
+  background: #fff;
+  color: var(--tinta);
+}
+.gomb:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* Kék keret, ha valaki billentyűzettel lépked, hogy lássa, hol jár */
+:focus-visible {
+  outline: 4px solid #7ea2ff;
+  outline-offset: 2px;
+}
+/* Ami rejtett, az tényleg legyen rejtett */
+[hidden] {
+  display: none !important;
+}
+/* Akit zavar a mozgás, és ezt beállította a gépén, annak semmi nem mozog */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   FENT: a sárga rész, a menü, a mező és Marci
+   ============================================================ */
+#fent {
+  background: var(--sarga);
+  padding-block: 0;
+  position: relative;
+  overflow: hidden;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  padding-block: 14px;
+}
+nav a {
+  color: var(--tinta);
+  font-weight: 500;
+  padding-block: 10px;
+  text-underline-offset: 4px;
+}
+nav sup {
+  display: inline-block;
+  vertical-align: 3px;
+  font-size: 12px;
+  line-height: 1;
+  margin-block: -4px;
+  font-weight: 600;
+  background: var(--piros);
+  color: #fff;
+  border-radius: 6px;
+  padding: 3px 6px;
+  margin-left: 4px;
+  text-decoration: none;
+}
+/* Két oszlop: balra a szöveg, jobbra Marci */
+.nyito {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+}
+.nyito > div {
+  align-self: center;
+  padding-block: 10px 90px;
+}
+h1 {
+  font-size: clamp(44px, 8vw, 96px);
+}
+#utalat-urlap {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+#utalat-urlap input {
+  flex: 1 1 230px;
+  font-size: clamp(16px, 5vw, 19px);
+  min-height: 60px;
+  padding-left: 15px;
+  padding-right: 10px;
+}
+/* A halvány példa a mezőben. A betűméretét (--pelda) a program.js számolja ki, hogy a leghosszabb is kiférjen. */
+#utalat-mezo::placeholder {
+  font-size: var(--pelda, 1em);
+  line-height: normal;
+}
+#utalat-urlap .gomb {
+  min-height: 60px;
+}
+#utalat-valasz {
+  margin-top: 10px;
+  font-weight: 500;
+}
+/* Amit Marci felel, buborékban */
+#utalat-valasz b {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px 0 8px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 4px 16px 16px 16px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+#utalat-valasz a {
+  color: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nyito .bevezeto {
+  margin-top: 12px;
+  max-width: 40ch;
+}
+.szlogen {
+  font-size: clamp(20px, 2.7vw, 27px);
+  line-height: 1.18;
+  margin-top: 22px;
+  max-width: 23em;
+  text-wrap: balance;
+}
+.szlogen span {
+  display: block;
+  color: var(--piros);
+}
+#marci-gomb {
+  display: block;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto -6px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+#marci-gomb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* Marci ötmásodpercenként pislog */
+#marci-szeme {
+  animation: pislogas 5s infinite;
+  transform-origin: 210px 330px;
+}
+@keyframes pislogas {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+/* A tányértorony és a névtábla megbillen, ha ráviszed az egeret, vagy rákattintasz */
+#mosatlan-torony {
+  transform-origin: 210px 262px;
+  transition: transform 0.25s;
+}
+#nevtabla {
+  transform-origin: 16px 352px;
+  transform: rotate(7deg);
+  transition: transform 0.25s;
+}
+#marci-gomb.billen #nevtabla {
+  transform: rotate(-7deg);
+}
+#marci-gomb:hover #mosatlan-torony {
+  transform: rotate(1.5deg);
+}
+#marci-gomb.billen #mosatlan-torony {
+  transform: rotate(-3deg);
+}
+/* A hab: két sor fehér kör egymás mellett, kép nélkül, csak színátmenetből */
+.hab {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 46px;
+  background:
+    radial-gradient(circle at 23px 32px, #fff 26px, transparent 26.5px) 0 0/46px 46px repeat-x,
+    radial-gradient(circle at 80px 46px, #fff 44px, transparent 44.5px) 0 0/207px 46px repeat-x;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .nyito {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .nyito > div {
+    padding-block: 4px 34px;
+  }
+  #marci-gomb {
+    max-width: 330px;
+  }
+  nav {
+    gap: 0 18px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * max(18px, 4vw));
+    padding-inline: max(18px, 4vw);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 44px);
+    mask-image: linear-gradient(to left, transparent, #000 44px);
+  }
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+  nav a {
+    font-size: 16px;
+    flex: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  nav {
+    column-gap: 13px;
+  }
+}
+
+/* ============================================================
+   …MOSOGATNI: a sorsoló kerék
+   ============================================================ */
+#mosogatas {
+  background: var(--kek);
+  color: #fff;
+}
+/* Kétoszlopos rész. A mosogatós és a Kozma úros is ezt használja. */
+.ket-hasab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+.ket-hasab p {
+  margin-top: 12px;
+}
+.ket-hasab label {
+  display: block;
+  margin-top: 20px;
+  font-weight: 500;
+}
+.ket-hasab input {
+  margin-top: 6px;
+  color: var(--tinta);
+}
+.ket-hasab .gomb {
+  margin-top: 14px;
+  background: var(--sarga);
+  color: var(--tinta);
+}
+#sorsolas-eredmenye {
+  font-size: clamp(23px, 3.5vw, 34px);
+  margin-top: 20px;
+  min-height: 2.1em;
+}
+#sorsolas-eredmenye small {
+  display: block;
+  font:
+    400 17px/1.5 Rubik,
+    sans-serif;
+  margin-top: 6px;
+}
+.tanyer {
+  position: relative;
+  max-width: 460px;
+  width: 100%;
+  margin: auto;
+}
+.tanyer svg {
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* A kerék pörgése: gyorsan indul, lassan áll meg */
+#kerek-szeletei {
+  transition: transform 3.4s cubic-bezier(0.12, 0.7, 0.12, 1);
+  transform-origin: 200px 200px;
+}
+@media (max-width: 700px) {
+  .ket-hasab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tanyer {
+    max-width: 340px;
+  }
+}
+
+/* ============================================================
+   A HÁROM KIS ESZKÖZ: vacsora, jelszó, névsor
+   ============================================================ */
+.harom-hasab {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 52px);
+}
+.harom-hasab article {
+  scroll-margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: start;
+}
+.harom-hasab h3 {
+  min-height: 2.1em;
+  display: flex;
+  align-items: end;
+}
+/* A kidobott vacsora neve */
+.vacsora-betu {
+  font-size: 26px;
+  color: var(--piros);
+  min-height: 2.1em;
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+/* A jelszó egyforma széles betűkkel, hogy jól olvasható legyen */
+#jelszo-szovege {
+  font:
+    600 20px/1.35 ui-monospace,
+    Consolas,
+    monospace;
+  border: 3px dashed var(--tinta);
+  border-radius: 12px;
+  background: #fff;
+  padding: 12px 14px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  min-height: 64px;
+  overflow-wrap: anywhere;
+}
+/* Gombok, amikből egyszerre egy van benyomva (Gyorsan / Ráérek, 4 hét / 5 hét) */
+.valasztogombok {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.valasztogombok .gomb[aria-pressed="true"] {
+  background: var(--sarga);
+}
+.valasztogombok .gomb {
+  padding-inline: 14px;
+}
+.ket-lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+.ket-lista label {
+  font-weight: 500;
+  font-size: 15px;
+}
+.ket-lista textarea {
+  height: 132px;
+  padding: 8px 10px;
+  font-size: 16px;
+  margin-top: 4px;
+  resize: vertical;
+}
+#nevsor-kulonbsege {
+  width: 100%;
+}
+#nevsor-kulonbsege b {
+  color: var(--piros);
+  font-weight: 600;
+}
+/* A három gomb egy vonalban legyen, akármilyen hosszú fölöttük a szöveg */
+.alulra {
+  margin-top: auto;
+}
+#excel-link {
+  color: var(--kek);
+  font-weight: 500;
+}
+@media (max-width: 860px) {
+  .harom-hasab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .harom-hasab h3,
+  .vacsora-betu {
+    min-height: 0;
+  }
+  .harom-hasab article + article {
+    border-top: 3px solid var(--tinta);
+    padding-top: 26px;
+  }
+}
+
+/* ============================================================
+   …HÓ VÉGÉN ÜRES HŰTŐT NÉZNI: a borítékok
+   ============================================================ */
+#boritek {
+  background: #bfe5f8;
+}
+/* A rács betűi: f = az űrlap, m = amit Marci mond, e = az eredmény */
+.boritek-racs {
+  display: grid;
+  grid-template-areas: "f m" "f e";
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  margin-top: 26px;
+}
+#boritek h2 + p {
+  margin-top: 12px;
+  max-width: 60ch;
+}
+.boritek-racs h3 {
+  font-size: 20px;
+  margin: 22px 0 8px;
+}
+.boritek-racs form h3:first-child {
+  margin-top: 0;
+}
+/* Egy bevétel vagy kiadás: megnevezés, összeg, törlés */
+.penz-sor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 138px 44px;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+.penz-sor input {
+  border-width: 2px;
+  font-size: 16px;
+  padding: 8px 12px;
+  min-height: 46px;
+}
+.penz-sor .osszeg,
+.beallitas-sor .osszeg {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.torles-x {
+  width: 44px;
+  height: 46px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  border-radius: 10px;
+}
+.torles-x:hover {
+  background: #fff;
+}
+/* Gomb, ami aláhúzott szövegnek látszik */
+.szoveggomb {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #1b3a99;
+  font-weight: 600;
+  padding: 10px 0;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.beallitas-sor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+.beallitas-sor input {
+  border-width: 2px;
+  font-size: 16px;
+  padding: 8px 12px;
+  min-height: 46px;
+}
+.beallitas-sor label,
+.beallitas-sor > span {
+  font-weight: 500;
+}
+.beallitas-sor .valasztogombok .gomb {
+  border-width: 2px;
+  flex: 1;
+  min-height: 46px;
+  padding: 8px 6px;
+}
+.beallitas-sor .valasztogombok {
+  flex-wrap: nowrap;
+}
+#felretett-arany {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--tinta);
+  cursor: pointer;
+}
+.arany-sor {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+}
+.arany-sor b {
+  font-weight: 600;
+}
+#pelda-figyelmeztetes {
+  background: #fff;
+  border: 3px dashed var(--tinta);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+#penz-urlap {
+  grid-area: f;
+}
+.boritek-eredmeny {
+  grid-area: e;
+}
+.marci-mondja {
+  grid-area: m;
+  margin-bottom: calc(-1 * clamp(24px, 4vw, 56px));
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.marci-mondja svg {
+  width: 92px;
+  flex: none;
+  display: block;
+  overflow: visible;
+}
+#marci-a-penzrol {
+  position: relative;
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 16px 16px 16px 4px;
+  padding: 10px 14px;
+  font-weight: 600;
+  margin-bottom: 26px;
+  line-height: 1.35;
+}
+.boritek-eredmeny .maradek-sor {
+  margin-top: 8px;
+}
+/* Marad a borítékokra / Ennyi hiányzik */
+.maradek-sor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 14px;
+  border-block: 3px solid var(--tinta);
+  padding-block: 10px;
+  margin-block: 8px 16px;
+}
+.maradek-sor .cimbetu {
+  font-size: clamp(24px, 3.4vw, 32px);
+}
+.maradek-sor.minusz .cimbetu {
+  color: #a82314;
+}
+.boritek-kartyak {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+/* Egy boríték. A háromszög alakú fülét a program.js rajzolja rá. */
+.boritek-kartya {
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 14px;
+}
+.boritek-kartya.szeles {
+  grid-column: 1/-1;
+}
+.boritek-kartya > svg {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-bottom: 8px;
+}
+.boritek-kartya.szeles > svg {
+  height: 58px;
+}
+.boritek-kartya b {
+  display: block;
+  font-weight: 600;
+}
+.boritek-kartya .cimbetu {
+  font-size: clamp(22px, 3vw, 30px);
+  margin-top: 4px;
+}
+.boritek-kartya small {
+  display: block;
+  font-size: 15px;
+  color: var(--halvany);
+  padding-inline: 10px;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+/* A heti kis borítékok a Kaja kártyán, a fülük két narancssárga háromszög */
+.hetek {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 12px 0;
+}
+.hetek span {
+  flex: 0 1 84px;
+  border: 2px solid var(--tinta);
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 18px 0 5px;
+  background:
+    linear-gradient(to bottom right, #ff8a1f 49%, transparent 50%) 0 0/50% 15px no-repeat,
+    linear-gradient(to bottom left, #ff8a1f 49%, transparent 50%) 100% 0/50% 15px no-repeat,
+    #fff;
+}
+.nyomtatas-gombok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+#pelda-torlese {
+  padding: 0;
+  min-height: 0;
+}
+.titok {
+  font-size: 15px;
+  margin-top: 14px;
+}
+/* A képernyőn nem látszik, csak nyomtatásnál (lásd lejjebb) */
+#nyomtatott-lap {
+  display: none;
+}
+@media (max-width: 860px) {
+  .boritek-racs {
+    grid-template: "m" "f" "e" / minmax(0, 1fr);
+  }
+  .marci-mondja {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #bfe5f8;
+    margin: 0;
+    padding-block: 16px 8px;
+    align-items: center;
+  }
+  .marci-mondja svg {
+    width: 66px !important;
+  }
+  #marci-a-penzrol {
+    margin: 0;
+    flex: 1;
+    border-radius: 16px;
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 420px) {
+  .penz-sor {
+    grid-template-columns: minmax(0, 1fr) 118px 40px;
+    gap: 6px;
+  }
+  .torles-x {
+    width: 40px;
+  }
+  .beallitas-sor {
+    grid-template-columns: minmax(0, 1fr) 164px;
+  }
+  .marci-mondja svg {
+    width: 74px;
+  }
+}
+/* Nyomtatásnál csak a lap látszik, az oldal többi része nem */
+@media print {
+  body.csak-a-lap > *:not(#nyomtatott-lap) {
+    display: none !important;
+  }
+  body.csak-a-lap {
+    background: #fff;
+  }
+  body.csak-a-lap #nyomtatott-lap {
+    display: flex;
+  }
+}
+/* A kinyomtatható A4-es lap. Milliméterben van megadva, és csak vonalakból áll, hogy fekete-fehérben is jó legyen. */
+#nyomtatott-lap {
+  width: 210mm;
+  height: 296mm;
+  padding: 13mm 15mm 10mm;
+  flex-direction: column;
+  gap: 3.6mm;
+  font-size: 10.5pt;
+  line-height: 1.35;
+  color: var(--tinta);
+}
+#nyomtatott-lap .cimbetu {
+  line-height: 1.05;
+}
+#nyomtatott-lap .lap-fejlec {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+#nyomtatott-lap .lap-fejlec .cimbetu {
+  font-size: 25pt;
+}
+/* A pontozott vonal, amire írni lehet */
+#nyomtatott-lap i {
+  flex: 1;
+  border-bottom: 0.35mm dotted var(--tinta);
+  height: 7.8mm;
+  font-style: normal;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  line-height: 1.1;
+  padding: 0 1mm 0.7mm 0;
+}
+/* Egy sor: megnevezés, vonal, Ft */
+#nyomtatott-lap .kitoltendo {
+  display: flex;
+  align-items: flex-end;
+  gap: 2mm;
+  line-height: 1.1;
+}
+#nyomtatott-lap .kitoltendo > span {
+  flex: 0 0 32mm;
+  overflow-wrap: anywhere;
+}
+#nyomtatott-lap .kitoltendo.osszesen {
+  font-weight: 600;
+}
+#nyomtatott-lap .kitoltendo.osszesen i {
+  border-bottom-style: solid;
+}
+#nyomtatott-lap .ket-doboz {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.6mm;
+}
+#nyomtatott-lap .doboz {
+  border: 0.45mm solid var(--tinta);
+  border-radius: 3mm;
+  padding: 3.4mm 5mm 4.4mm;
+}
+#nyomtatott-lap .doboz .cimbetu {
+  font-size: 13pt;
+}
+/* Egy boríték a lapon: balra a neve, jobbra hogy mi kerül bele */
+#nyomtatott-lap .boritek-sor {
+  border: 0.45mm solid var(--tinta);
+  border-radius: 3mm;
+  display: grid;
+  grid-template-columns: 52mm 1fr;
+  flex: 1;
+}
+#nyomtatott-lap .boritek-sor > div {
+  padding: 3.2mm 5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1mm;
+}
+#nyomtatott-lap .boritek-sor > div + div {
+  border-left: 0.3mm solid #8b8f9a;
+}
+#nyomtatott-lap .boritek-sor .cimbetu {
+  font-size: 16pt;
+}
+#nyomtatott-lap .heti-maradek {
+  grid-column: 1/-1;
+  border-left: 0 !important;
+  border-top: 0.3mm solid #8b8f9a;
+  padding: 0 !important;
+  flex-direction: row !important;
+}
+#nyomtatott-lap .heti-maradek p {
+  flex: 1;
+  padding: 2.4mm 3mm;
+  text-align: center;
+  font-size: 9pt;
+}
+#nyomtatott-lap .heti-maradek p + p {
+  border-left: 0.3mm solid #8b8f9a;
+}
+#nyomtatott-lap .heti-maradek b {
+  font-size: 10.5pt;
+  display: block;
+}
+#nyomtatott-lap .heti-maradek i {
+  display: block;
+  margin-bottom: 0.8mm;
+}
+#nyomtatott-lap .lap-lablec {
+  font-size: 9.5pt;
+  display: flex;
+  justify-content: space-between;
+}
+#nyomtatott-lap .honap {
+  width: 64mm;
+}
+#nyomtatott-lap .honap > span {
+  flex: none;
+}
+#nyomtatott-lap .oszlop {
+  display: flex;
+  flex-direction: column;
+  gap: 3.6mm;
+}
+#nyomtatott-lap .kitolti {
+  flex: 1;
+}
+#nyomtatott-lap .apro-betu {
+  font-size: 9pt;
+  margin: 0.8mm 0 0;
+}
+#nyomtatott-lap .oszlop .apro-betu {
+  margin-bottom: 1.6mm;
+}
+#nyomtatott-lap .kaja-sor {
+  flex: 1.7;
+}
+#nyomtatott-lap .havi > span {
+  flex-basis: 36mm;
+}
+#nyomtatott-lap .szetoszthato {
+  display: grid;
+  grid-template-columns: 1fr 74mm;
+  align-items: end;
+}
+
+/* ============================================================
+   ERRE MÉG NINCS SEMMI: a szavazós lista
+   ============================================================ */
+#szavazz {
+  background: var(--sarga);
+}
+#szavazz .tartalom > p {
+  margin: 10px 0 24px;
+  max-width: 56ch;
+}
+/* Egy sor a listában: a szöveg és az "Én is!" gomb */
+.utalat-sor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding-block: 12px;
+  border-top: 3px solid var(--tinta);
+}
+#szavazat-kuldese {
+  margin-top: 24px;
+  background: var(--piros);
+  font-size: 19px;
+  padding-inline: 28px;
+}
+#szavazz #szavazat-visszajelzes {
+  margin: 12px 0 0;
+  font-weight: 500;
+}
+.utalat-sor:last-child {
+  border-bottom: 3px solid var(--tinta);
+}
+.utalat-sor .cimbetu {
+  font-size: clamp(19px, 2.8vw, 25px);
+  overflow-wrap: anywhere;
+}
+.utalat-sor small {
+  font-size: 15px;
+  display: block;
+  margin-top: 2px;
+}
+.utalat-sor .gomb {
+  min-width: 112px;
+}
+.utalat-sor .gomb[aria-pressed="true"] {
+  background: var(--piros);
+}
+
+/* ============================================================
+   HA NAGYOBB A BAJ: Kozma úr, a lábléc és ami az oldal fölött lebeg
+   ============================================================ */
+#nagyobb-baj {
+  background: var(--piros);
+  color: #fff;
+}
+#nagyobb-baj ol {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+#nagyobb-baj li b {
+  font:
+    400 20px/1.2 "Titan One",
+    Rubik,
+    sans-serif;
+  display: block;
+  color: #ffe38a;
+}
+#nagyobb-baj form {
+  background: #fff;
+  color: var(--tinta);
+  border-radius: 18px;
+  padding: 0 clamp(18px, 3vw, 28px) clamp(18px, 3vw, 28px);
+  display: grid;
+  gap: 14px;
+  overflow: hidden;
+}
+/* A sárga fejléc, ahol Kozma úr bemutatkozik */
+.kozma-fejlec {
+  background: var(--sarga);
+  margin: 0 calc(-1 * clamp(18px, 3vw, 28px)) 4px;
+  padding: 14px clamp(18px, 3vw, 28px) 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.kozma-fejlec svg {
+  width: 128px;
+  flex: none;
+  display: block;
+}
+.kozma-fejlec p {
+  margin: 0 0 12px;
+}
+.kozma-fejlec b {
+  display: block;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+#nagyobb-baj form label {
+  font-weight: 500;
+}
+#nagyobb-baj form textarea {
+  height: 130px;
+  margin-top: 6px;
+  resize: vertical;
+}
+#nagyobb-baj form input {
+  margin-top: 6px;
+}
+#kozma-tudnivalo {
+  font-size: 15px;
+  color: var(--halvany);
+}
+footer {
+  background: var(--tinta);
+  color: #fff;
+  padding-block: 28px;
+  font-size: 15px;
+}
+footer .cimbetu {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+footer .tartalom > p:last-child {
+  padding-right: 62px;
+}
+footer a {
+  display: inline-block;
+  padding: 10px 0;
+  margin-bottom: 6px;
+  color: var(--sarga);
+  font-size: 18px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+/* A kis felugró üzenet alul, például: Másolva */
+#ertesites {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--tinta);
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+  z-index: 4;
+  width: max-content;
+  max-width: min(92vw, 440px);
+  text-align: center;
+}
+#ertesites.latszik {
+  opacity: 1;
+}
+/* A kerek nyíl, ami visszavisz az oldal tetejére */
+#fel-gomb {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--sarga);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+#fel-gomb svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+#fel-gomb:active {
+  transform: translateY(-3px);
+}
+/* Amíg valaki gépel, a nyíl eltűnik, hogy ne takarjon ki semmit */
+body:has(input:focus, textarea:focus) #fel-gomb {
+  display: none;
+}
