@@ -55,7 +55,7 @@ nav a{color:var(--ink);font-weight:500;padding-block:10px;text-underline-offset:
 .hos>div{align-self:center;padding-block:10px 90px}
 h1{font-size:clamp(44px,8vw,96px)}
 #kuld{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-#kuld input{flex:1 1 calc(14.2em + 38px);min-width:0;font-size:clamp(15.8px,5vw,19px);min-height:60px;padding-left:15px;padding-right:12px}
+#kuld input{flex:1 1 230px;font-size:clamp(16px,5vw,19px);min-height:60px;padding-left:15px;padding-right:10px}#mit::placeholder{font-size:var(--pelda,1em);line-height:normal}
 #kuld .g{min-height:60px}
 #kosz{margin-top:10px;font-weight:500}
 #kosz b{display:block;width:fit-content;max-width:100%;margin:4px 0 8px;padding:10px 16px;background:#fff;border:3px solid #1f1b2e;border-radius:4px 16px 16px 16px;font-size:1.15rem;font-weight:600;line-height:1.35}
@@ -221,7 +221,7 @@ body:has(input:focus,textarea:focus) #fel{display:none}
 <section id="nagy"><div class="w por"><div><h2>Ha nagyobb a baj</h2><p>Van valami a munkádban, amit minden héten kézzel csinálsz, és már a gondolatától is rosszul vagy? Készítek rá egy eszközt, ami a te táblázatodat ismeri.</p>
 <ol><li><b>Megmutatod</b>Leírod, mit csinálsz most. Kitalált adatokkal is jó, titkosat ne küldj.</li><li><b>Mondok egy árat</b>Előre megtudod, mennyibe kerül. Ha sok, nem történt semmi.</li><li><b>Kipróbálod, aztán fizetsz</b>Csak akkor, ha tényleg megszabadultál tőle.</li></ol></div>
 <form id="ker"><div class="koz"><svg viewBox="0 0 420 556" aria-hidden="true"><use href="#marci"/><path d="M126 424l84 24 84-24v38l-84-6-84 6z" fill="#fff" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/><path d="M190 440h40l8 22-10 8 22 56-40 26-40-26 22-56-10-8z" fill="#2650cf" stroke="#1f1b2e" stroke-width="7" stroke-linejoin="round"/></svg><p><b class="d">Kozma úr átveszi az ügyet.</b>Ugyanaz a lábas, csak itt nyakkendőben.</p></div><label>Mit utálsz csinálni a munkádban?<textarea id="uz" placeholder="Minden hónapban két árlistát kell összenéznem…"></textarea></label><button class="g">Szabadíts meg tőle!</button><p style="font-size:15px;color:var(--soft)">Egy Google-űrlapon folytatod, ott add meg, hova válaszoljak.</p><p id="kerv" role="status"></p></form></div></section>
-<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><a id="fb" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a><p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2027.01.01.3</p></div></footer>
+<footer><div class="w"><p class="d">Úgy utálok… láblécet írni</p><a id="fb" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a><p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2027.01.01.4</p></div></footer>
 <button id="fel" aria-label="Vissza az oldal tetejére" title="Vissza a tetejére" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 11.500L12 3.500l8 8" fill="none" stroke="#1f1b2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="lap" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
@@ -398,6 +398,11 @@ const lep=()=>{if(m.value||document.activeElement===m||document.hidden)return se
   if(ir<0&&h<=0){i=(i+1)%P.length;ir=1;return setTimeout(lep,300)}
   if(ir>0&&h>=P[i].length){ir=-1;return setTimeout(lep,2400)}
   setTimeout(lep,ir<0?35:75)};
+/* a leghosszabb példa is férjen ki, de a gomb maradjon a mező mellett */
+const meret=()=>{const s=getComputedStyle(m),f=parseFloat(s.fontSize),k=document.createElement('canvas').getContext('2d');k.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;
+  const hely=m.offsetWidth-8-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),hossz=Math.max(...P.map(t=>k.measureText(t).width));
+  m.style.setProperty('--pelda',Math.min(f,Math.floor(hely/hossz*f*10)/10)+'px')};
+meret();addEventListener('resize',meret);if(document.fonts)document.fonts.ready.then(meret);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(lep,3000)}
 $('ker').onsubmit=e=>{e.preventDefault();const t=$('uz').value.trim();if(!t){$('kerv').textContent='Írd le pár szóban, mi az, amitől megszabadulnál.';return}szamol('kozma-ur','Kozma úrnak írt');urlap([['munka',t.slice(0,1500)]],'kerv',KOZMA,KMEZO,'írd be, hova válaszoljak, és nyomd meg a Küldést')};
 
