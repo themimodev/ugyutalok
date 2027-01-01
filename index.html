@@ -20,7 +20,7 @@
 
     <!-- Ezt mutatja a Google a találatok közt -->
     <title>Úgy utálok… mosogatni, vacsorát kitalálni, pénzt beosztani</title>
-    <meta name="description" content="Ki mosogat ma? Sorsoló kerék. Mit főzzek ma? 94 vacsoraötlet. Borítékos módszer: pénzbeosztás kalkulátor, kinyomtatható lappal. Ingyen, regisztráció nélkül, egy morcos lábassal.">
+    <meta name="description" content="Ki mosogat ma? Film vagy séta? Sorsoló kerék bármire. Mit főzzek ma? 94 vacsoraötlet. Borítékos módszer: pénzbeosztás kalkulátor, kinyomtatható lappal. Ingyen, regisztráció nélkül, egy morcos lábassal.">
     <link rel="canonical" href="https://ugyutalok.hu/">
 
     <!-- Ez látszik, ha valaki megosztja a linket, például a Facebookon -->
@@ -28,7 +28,7 @@
     <meta property="og:locale" content="hu_HU">
     <meta property="og:url" content="https://ugyutalok.hu/">
     <meta property="og:title" content="Úgy utálok… Te mit?">
-    <meta property="og:description" content="Fejezd be a mondatot! Ki mosogat ma, mi legyen a vacsora, melyik borítékba mennyi pénz kerüljön, és Odakozmált Marci, aki mindig pont annyira morcos, mint te.">
+    <meta property="og:description" content="Fejezd be a mondatot! Ki mosogat ma, film vagy séta, mi legyen a vacsora, melyik borítékba mennyi pénz kerüljön, és Odakozmált Marci, aki mindig pont annyira morcos, mint te.">
     <meta property="og:image" content="https://ugyutalok.hu/marci.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -51,6 +51,7 @@
         "description": "Vicces, ingyenes oldal arra, amit mindenki utál: ki mosogat ma sorsoló, vacsoraötletek, borítékos pénzbeosztás kinyomtatható lappal, kimondható jelszó és két névsor összehasonlítása.",
         "featureList": [
           "Ki mosogat ma? Sorsoló kerék nevekkel",
+          "Döntéshozó kerék bármire",
           "Mit főzzek ma? 94 vacsoraötlet",
           "Kimondható jelszó készítése",
           "Két névsor összehasonlítása",
@@ -69,7 +70,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/ikon-180.png">
     <meta name="apple-mobile-web-app-title" content="Úgy utálok…">
 
-    <link rel="stylesheet" href="stilus.css?v=2027.01.01.5">
+    <link rel="stylesheet" href="stilus.css?v=2027.01.01.6">
   </head>
 
   <body>
@@ -78,7 +79,8 @@
       <div class="tartalom">
         <nav aria-label="Menü">
           <a href="#mosogatas">Ki mosogat?</a>
-          <a href="#boritek">Pénzbeosztás<sup>új</sup></a>
+          <a href="#dontes">Döntés<sup>új</sup></a>
+          <a href="#boritek">Pénzbeosztás</a>
           <a href="#vacsora">Vacsora</a>
           <a href="#jelszo">Jelszó</a>
           <a href="#nevsor">Névsor</a>
@@ -177,20 +179,36 @@
       <div class="hab"></div>
     </section>
 
-    <!-- ==================== …MOSOGATNI: a sorsoló kerék ==================== -->
+    <!-- ==================== …MOSOGATNI és …DÖNTENI: a sorsoló kerék ==================== -->
     <section id="mosogatas">
-      <div class="tartalom ket-hasab">
+      <!-- a dontes nevű hely azért van itt, hogy a #dontes link is a kerékhez hozzon -->
+      <div class="tartalom ket-hasab" id="dontes">
         <div>
-          <h2>…mosogatni</h2>
-          <p>Mosogatni helyetted nem tudok, de legalább ne ezen vesszetek össze. Sorsoljátok ki, ki mosogat ma!</p>
-          <label for="nevek">Kik közül? Vesszővel válaszd el a neveket.</label>
-          <input id="nevek" value="Anya, Apa, Bence, Luca" autocomplete="off">
+          <div class="valasztogombok" role="group" aria-label="Mit sorsoljon a kerék?">
+            <button class="gomb vilagos" data-kerek="mosogatas" aria-pressed="true">Ki mosogat?</button>
+            <button class="gomb vilagos" data-kerek="dontes" aria-pressed="false">Dönts helyettem</button>
+          </div>
+
+          <!-- a kettőből mindig csak az egyik látszik -->
+          <div data-kerek-resz="mosogatas">
+            <h2>…mosogatni</h2>
+            <p>Mosogatni helyetted nem tudok, de legalább ne ezen vesszetek össze. Sorsoljátok ki, ki mosogat ma!</p>
+            <label for="nevek">Kik közül? Vesszővel válaszd el a neveket.</label>
+            <input id="nevek" value="Anya, Apa, Bence, Luca" autocomplete="off">
+          </div>
+          <div data-kerek-resz="dontes" hidden>
+            <h2>…dönteni</h2>
+            <p>Menjek vagy maradjak? Film vagy séta? Írd be, mi közül nem tudsz választani, és Marci eldönti helyetted. Komoly dologban ne rá hallgass, ő egy lábas.</p>
+            <label for="lehetosegek">Mi közül? Vesszővel válaszd el őket.</label>
+            <input id="lehetosegek" value="Film, Séta, Alvás" autocomplete="off">
+          </div>
+
           <button class="gomb" id="porget-gomb">Ki mosogat ma?</button>
           <p id="sorsolas-eredmenye" class="cimbetu" role="status"></p>
         </div>
 
         <div class="tanyer">
-          <svg viewBox="0 0 400 412" role="img" aria-label="Tányér alakú szerencsekerék a nevekkel">
+          <svg viewBox="0 0 400 412" role="img" aria-label="Tányér alakú szerencsekerék">
             <circle cx="206" cy="210" r="194" fill="#1b3a99"/>
             <circle cx="200" cy="200" r="194" fill="#fff"/>
             <circle cx="200" cy="200" r="180" fill="none" stroke="#7ea2ff" stroke-width="6"/>
@@ -354,7 +372,7 @@ Tomi</textarea></label>
       <div class="tartalom">
         <p class="cimbetu">Úgy utálok… láblécet írni</p>
         <a id="facebook-link" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a>
-        <p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2027.01.01.5</p>
+        <p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2027.01.01.6</p>
       </div>
     </footer>
 
@@ -369,7 +387,7 @@ Tomi</textarea></label>
     <!-- a kis felugró üzenet, például: Másolva -->
     <div id="ertesites" role="status"></div>
 
-    <script src="program.js?v=2027.01.01.5"></script>
+    <script src="program.js?v=2027.01.01.6"></script>
     <!-- látogatószámláló, süti és név nélkül -->
     <script data-goatcounter="https://ugyutalok.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>

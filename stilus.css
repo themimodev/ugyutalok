@@ -396,9 +396,18 @@ h1 {
     column-gap: 13px;
   }
 }
+/* Félbe húzott ablakban kicsit kisebb a menü, hogy egy sorban maradjon */
+@media (min-width: 701px) and (max-width: 820px) {
+  nav {
+    column-gap: 9px;
+  }
+  nav a {
+    font-size: clamp(14.5px, 2.05vw, 15.5px);
+  }
+}
 
 /* ============================================================
-   …MOSOGATNI: a sorsoló kerék
+   …MOSOGATNI és …DÖNTENI: a sorsoló kerék
    ============================================================ */
 #mosogatas {
   background: var(--kek);
@@ -428,10 +437,29 @@ h1 {
   background: var(--sarga);
   color: var(--tinta);
 }
+/* A kapcsoló a kerék fölött: amelyik be van nyomva, az sárga, a másik fehér */
+#mosogatas .valasztogombok {
+  margin-bottom: 20px;
+}
+#mosogatas .valasztogombok .gomb {
+  margin-top: 0;
+  background: #fff;
+}
+#mosogatas .valasztogombok .gomb[aria-pressed="true"] {
+  background: var(--sarga);
+}
+/* A #dontes link ennyivel feljebb álljon meg, pont a kék rész tetején */
+#dontes {
+  scroll-margin-top: clamp(40px, 6vw, 76px);
+}
 #sorsolas-eredmenye {
   font-size: clamp(23px, 3.5vw, 34px);
   margin-top: 20px;
   min-height: 2.1em;
+}
+#sorsolas-eredmenye a {
+  color: inherit;
+  white-space: nowrap;
 }
 #sorsolas-eredmenye small {
   display: block;

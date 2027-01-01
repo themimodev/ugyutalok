@@ -10,7 +10,7 @@
      3. Mentés a böngészőbe
      4. Látogatószámláló
      5. Marci                     (beszól, néz, visszagurul)
-     6. …mosogatni                (a sorsoló kerék)
+     6. …mosogatni és …dönteni    (a sorsoló kerék)
      7. …kitalálni a vacsorát
      8. …jelszót kitalálni
      9. …két névsort összenézni
@@ -92,13 +92,20 @@ function ertesit(szoveg, meddig = 1400) {
   ertesitesIdozito = setTimeout(() => elem('ertesites').classList.remove('latszik'), meddig);
 }
 
+/* Ha valaki magáról vagy az életéről ír ilyet, Marci nem viccel. Nem is menti el, és nem is számolja. */
+const KOMOLY_BAJ = /(^|\s)(elni|letezni)\W*$|^(sajat )?magam(at)?\W*$|\beletem(et)?\W*$|ongyil|meghal/;
+const komolyBaj = (szoveg) => KOMOLY_BAJ.test(ekezetNelkul(szoveg));
+const SEGITSEG =
+  'Ezen nem viccelek. Ha tényleg így érzed, hívd a <a href="tel:116123">116-123</a>-at, éjjel-nappal ingyenes, és meghallgatnak.';
+
 /* ============================================================
    3. MENTÉS A BÖNGÉSZŐBE
    Amit a látogató beír, azt csak a saját böngészője jegyzi meg, hozzám nem jut el.
    ============================================================ */
 
 let adatok = {
-  nevek: elem('nevek').value, // a sorsoló nevei
+  nevek: elem('nevek').value, // ki mosogat ma?
+  lehetosegek: elem('lehetosegek').value, // dönts helyettem
   szavazatok: [], // amire rányomta, hogy „Én is!”
   sajatok: [], // amit ő maga írt be, hogy utálja
   elsoNevsor: elem('elso-nevsor').value,
@@ -234,29 +241,83 @@ elem('fel-gomb').onclick = () => {
 };
 
 /* ============================================================
-   6. …MOSOGATNI: a sorsoló kerék
+   6. …MOSOGATNI és …DÖNTENI: a sorsoló kerék
+   Egy kerék van, de kétféle dolgot tud. Hogy melyikben mi más, az a KEREK_MODOK-ban van.
    ============================================================ */
 
 const SZELET_SZINEK = ['#ffd02e', '#ffe9e2', '#bfe5f8', '#fff3c4'];
 const HANYSZOR = ['', '', 'kétszer', 'háromszor', 'négyszer', 'ötször', 'hatszor', 'hétszer', 'nyolcszor', 'kilencszer', 'tízszer'];
-const ITELET = [
-  'Nincs vita.',
-  'Fellebbezni nem lehet.',
-  'A tányér döntött.',
-  'A többiek hátradőlhetnek.',
-  'Marci már nagyon várja.',
-  'Marci szerint ez így igazságos.',
-  'Kezdd Marcival, ő ázik a legrégebben.',
-];
 
+const KEREK_MODOK = {
+  mosogatas: {
+    mezo: 'nevek', // melyik mezőből veszi a szeleteket
+    gomb: 'Ki mosogat ma?',
+    eredmeny: (nev) => `Ma ${nev} mosogat.`,
+    keves: 'Legalább két név kell, egyedül nincs min vitatkozni.',
+    szamlalo: ['kerek', 'Megpörgette a kereket'],
+    mondatok: [
+      'Nincs vita.',
+      'Fellebbezni nem lehet.',
+      'A tányér döntött.',
+      'A többiek hátradőlhetnek.',
+      'Marci már nagyon várja.',
+      'Marci szerint ez így igazságos.',
+      'Kezdd Marcival, ő ázik a legrégebben.',
+    ],
+  },
+  dontes: {
+    mezo: 'lehetosegek',
+    gomb: 'Döntsd el!',
+    eredmeny: (mit) => `${mit}. Eldöntve.`,
+    keves: 'Legalább két dolog kell. Egyből én se tudok választani.',
+    szamlalo: ['dontes', 'Marcival döntetett'],
+    mondatok: [
+      'Ha most csalódtál, akkor nem is ezt akartad.',
+      'Most már ne gondold túl.',
+      'Könnyű neked, te legalább választhattál.',
+      'Én is így kerültem a mosogatóba.',
+      'Ennyi. Mehetsz, én itt ázom tovább.',
+      'Ha rossz lesz, én csak egy lábas vagyok.',
+      'Aki újrapörgeti, az csal.',
+    ],
+  },
+};
+
+/* Élet-halál kérdést nem sorsolunk. Külön minta kell, mert egy „Életem” itt simán lehet becenév is. */
+const NEM_SORSOLHATO =
+  /^(ne |nem |tovabb )*(elni|eljek)( tovabb)?\W*$|ongyil|meghal|\bhaljak|\bhalni\b|megol\w* magam|vegez\w* magammal/;
+const nemSorsolhato = () => nevek().some((nev) => NEM_SORSOLHATO.test(ekezetNelkul(nev)));
+
+let kerekModja = 'mosogatas';
 let kerekSzoge = 0;
 let nyertes = '';
+let porog = false;
 
-/* Szétszedi a beírt neveket, és megszámolja, ki hányszor szerepel.
+const mod = () => KEREK_MODOK[kerekModja];
+
+/* Átkapcsol a mosogatás és a döntés között */
+function kerekValtas(ujMod) {
+  if (porog) return;
+  kerekModja = ujMod;
+  nyertes = '';
+  for (const resz of document.querySelectorAll('[data-kerek-resz]')) resz.hidden = resz.dataset.kerekResz !== ujMod;
+  for (const gomb of document.querySelectorAll('[data-kerek]')) gomb.setAttribute('aria-pressed', gomb.dataset.kerek === ujMod);
+  elem('porget-gomb').textContent = mod().gomb;
+  kerekRajzolasa();
+}
+for (const gomb of document.querySelectorAll('[data-kerek]')) {
+  gomb.onclick = () => kerekValtas(gomb.dataset.kerek);
+}
+/* A menüből jövőt rögtön a jó kerék várja */
+for (const melyik of ['mosogatas', 'dontes']) {
+  document.querySelector(`nav a[href="#${melyik}"]`).addEventListener('click', () => kerekValtas(melyik));
+}
+
+/* Szétszedi, amit beírtak, és megszámolja, mi hányszor szerepel.
    Egy név egy szelet, akkor is, ha többször írják be, kis- vagy nagybetűvel. */
 function nevekSzamolva() {
   const talalt = new Map();
-  for (const darab of elem('nevek').value.split(/[,;\n]+/)) {
+  for (const darab of elem(mod().mezo).value.split(/[,;\n]+/)) {
     const nev = darab.trim();
     const kulcs = nev.toLocaleLowerCase('hu');
     if (!nev) continue;
@@ -290,7 +351,8 @@ function csalas(nyertesNev) {
 
 /* Megrajzolja a kereket. A kör közepe (200, 200), a szeletek felülről indulnak, jobbra körbe. */
 function kerekRajzolasa() {
-  const lista = nevek();
+  const baj = nemSorsolhato();
+  const lista = baj ? [] : nevek();
   const db = lista.length;
   const SUGAR = 168;
   const pont = (szog) => (200 + SUGAR * Math.sin(szog)).toFixed(1) + ' ' + (200 - SUGAR * Math.cos(szog)).toFixed(1);
@@ -318,24 +380,30 @@ function kerekRajzolasa() {
 
   elem('porget-gomb').disabled = db < 2;
   if (db < 2) {
-    elem('sorsolas-eredmenye').innerHTML = '<small>Legalább két név kell, egyedül nincs min vitatkozni.</small>';
+    elem('sorsolas-eredmenye').innerHTML = `<small>${baj ? SEGITSEG : mod().keves}</small>`;
   } else if (!nyertes) {
     elem('sorsolas-eredmenye').textContent = '';
   }
 }
 
-elem('nevek').oninput = () => {
+function szeletekValtoztak() {
   nyertes = '';
-  adatok.nevek = elem('nevek').value;
-  ment();
+  if (!nemSorsolhato()) {
+    adatok[mod().mezo] = elem(mod().mezo).value;
+    ment();
+  }
   elem('sorsolas-eredmenye').textContent = '';
   kerekRajzolasa();
-};
+}
+elem('nevek').oninput = szeletekValtoztak;
+elem('lehetosegek').oninput = szeletekValtoztak;
+
+let utolsoMondat = ''; // hogy kétszer egymás után ne mondja ugyanazt
 
 /* Pörgetés: ELŐBB kihúzza a nyertest, és utána úgy forgatja a kereket, hogy ő kerüljön a nyíl alá.
    Így biztosan mindenkinek ugyanannyi az esélye. */
 elem('porget-gomb').onclick = () => {
-  szamol('kerek', 'Megpörgette a kereket');
+  szamol(...mod().szamlalo);
   const lista = nevek();
   const kihuzott = veletlenSzam(lista.length);
   const szeletSzoge = 360 / lista.length;
@@ -347,14 +415,20 @@ elem('porget-gomb').onclick = () => {
   kerekSzoge = Math.ceil(kerekSzoge / 360) * 360 + otTeljesKor + (pontosanOda + kisElteres);
   elem('kerek-szeletei').style.transform = `rotate(${kerekSzoge}deg)`;
 
-  elem('porget-gomb').disabled = elem('nevek').disabled = true;
+  const tiltando = document.querySelectorAll('#porget-gomb, #nevek, #lehetosegek, [data-kerek]');
+  const tiltas = (igen) => {
+    porog = igen;
+    for (const x of tiltando) x.disabled = igen;
+  };
+  tiltas(true); // amíg pörög, ne lehessen átírni semmit
   elem('sorsolas-eredmenye').textContent = 'Pörög…';
 
   setTimeout(
     () => {
       nyertes = lista[kihuzott];
-      elem('sorsolas-eredmenye').innerHTML = `Ma ${vedett(nyertes)} mosogat.<small>${csalas(nyertes) || valassz(ITELET)}</small>`;
-      elem('porget-gomb').disabled = elem('nevek').disabled = false;
+      const mondat = csalas(nyertes) || (utolsoMondat = valassz(mod().mondatok, utolsoMondat));
+      elem('sorsolas-eredmenye').innerHTML = `${mod().eredmeny(vedett(nyertes.replace(/[.?!]+$/, '')))}<small>${mondat}</small>`;
+      tiltas(false);
     },
     azonnal ? 0 : 3450,
   );
@@ -1048,15 +1122,13 @@ function kisKezdobetu(szoveg) {
   return nagybetus && !nev ? szoveg[0].toLowerCase() + szoveg.slice(1) : szoveg;
 }
 
-/* Ha valaki magáról vagy az életéről ír ilyet, Marci nem viccel. Nem is menti el, és nem is számolja. */
-const KOMOLY_BAJ = /(^|\s)(elni|letezni)\W*$|^(sajat )?magam(at)?\W*$|\beletem(et)?\W*$|ongyil|meghal/;
-
 /* Amire már van eszköz, oda viszi a látogatót */
 const MAR_VAN = [
   { minta: /pénzt? ?(be)?oszt|beosztani|spórol|hó ?vég/i, hova: 'boritek', igazitas: 'start', mondat: 'Arra már van valami, lent szétosztjuk borítékokba.' },
-  { minta: /mosogat|edény|tányér/i, hova: 'mosogatas', igazitas: 'start', mondat: 'Arra már van valami, pörgesd meg lent!' },
+  { minta: /mosogat|edény|tányér/i, hova: 'mosogatas', kerek: 'mosogatas', igazitas: 'start', mondat: 'Arra már van valami, pörgesd meg lent!' },
   { minta: /főz|vacsor|ebéd|enni/i, hova: 'masik-vacsora', igazitas: 'center', mondat: 'Arra már van valami, kicsit lejjebb kapsz vacsorát.' },
   { minta: /jelsz/i, hova: 'masik-jelszo', igazitas: 'center', mondat: 'Arra már van valami, kicsit lejjebb kapsz jelszót.' },
+  { minta: /dönt|vacillál|választani/i, hova: 'mosogatas', kerek: 'dontes', igazitas: 'start', mondat: 'Arra már van valami, Marci eldönti helyetted.' },
 ];
 
 elem('utalat-urlap').onsubmit = (esemeny) => {
@@ -1078,10 +1150,9 @@ elem('utalat-urlap').onsubmit = (esemeny) => {
   }
   mezo.blur(); // telefonon eltünteti a billentyűzetet
 
-  if (KOMOLY_BAJ.test(ekezetNelkul(utalat))) {
+  if (komolyBaj(utalat)) {
     mezo.value = '';
-    valasz.innerHTML =
-      'Ezen nem viccelek. Ha tényleg így érzed, hívd a <a href="tel:116123">116-123</a>-at, éjjel-nappal ingyenes, és meghallgatnak.';
+    valasz.innerHTML = SEGITSEG;
     return;
   }
 
@@ -1090,6 +1161,7 @@ elem('utalat-urlap').onsubmit = (esemeny) => {
   const eszkoz = MAR_VAN.find((x) => x.minta.test(utalat));
   if (eszkoz) {
     valasz.textContent = eszkoz.mondat;
+    if (eszkoz.kerek) kerekValtas(eszkoz.kerek);
     elem(eszkoz.hova).scrollIntoView({ block: eszkoz.igazitas });
     mezo.value = '';
     return;
@@ -1180,10 +1252,11 @@ adatok.szavazatok = adatok.szavazatok.filter((szoveg) => UTALATOK.some(([utalat]
 adatok.sajatok = [...new Set(adatok.sajatok.map(kisKezdobetu))];
 
 elem('nevek').value = adatok.nevek;
+elem('lehetosegek').value = adatok.lehetosegek;
 elem('elso-nevsor').value = adatok.elsoNevsor;
 elem('masodik-nevsor').value = adatok.masodikNevsor;
 
-kerekRajzolasa();
+kerekValtas(location.hash === '#dontes' ? 'dontes' : 'mosogatas'); // ez a kereket is megrajzolja
 ujVacsora();
 ujJelszo();
 nevsorokOsszevetese();
