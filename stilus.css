@@ -462,9 +462,6 @@ h1 {
 #dontes {
   scroll-margin-top: clamp(40px, 6vw, 76px);
 }
-#ex-kuldese {
-  color: #fff;
-}
 #sorsolas-eredmenye {
   font-size: var(--cim-kozepes);
   margin-top: 20px;
