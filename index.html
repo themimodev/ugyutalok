@@ -70,7 +70,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/ikon-180.png">
     <meta name="apple-mobile-web-app-title" content="Úgy utálok…">
 
-    <link rel="stylesheet" href="stilus.css?v=2027.01.02.1">
+    <link rel="stylesheet" href="stilus.css?v=2027.01.02.2">
   </head>
 
   <body>
@@ -186,10 +186,11 @@
         <div>
           <div class="valasztogombok" role="group" aria-label="Mit sorsoljon a kerék?">
             <button class="gomb vilagos" data-kerek="mosogatas" aria-pressed="true">Ki mosogat?</button>
-            <button class="gomb vilagos" data-kerek="dontes" aria-pressed="false">Dönts helyettem</button>
+            <button class="gomb vilagos" data-kerek="dontes" aria-pressed="false">Döntés</button>
+            <button class="gomb vilagos" data-kerek="ex" aria-pressed="false">Az exem</button>
           </div>
 
-          <!-- a kettőből mindig csak az egyik látszik -->
+          <!-- a háromból mindig csak az egyik látszik -->
           <div data-kerek-resz="mosogatas">
             <h2>…mosogatni</h2>
             <p>Mosogatni helyetted nem tudok, de legalább ne ezen vesszetek össze. Sorsoljátok ki, ki mosogat ma!</p>
@@ -202,9 +203,14 @@
             <label for="lehetosegek">Mi közül? Vesszővel válaszd el őket.</label>
             <input id="lehetosegek" value="Film, Séta, Alvás" autocomplete="off">
           </div>
+          <div data-kerek-resz="ex" hidden>
+            <h2>…az exemre gondolni</h2>
+            <p>Este van, kezedben a telefon, és már majdnem írtál neki. Várj egy kicsit. Előbb kérdezd meg Marcit, ő teljesen elfogulatlan.</p>
+          </div>
 
           <button class="gomb" id="porget-gomb">Ki mosogat ma?</button>
           <p id="sorsolas-eredmenye" class="cimbetu" role="status"></p>
+          <button class="szoveggomb" id="ex-kuldese" hidden>Küldd el annak, akinek most kell</button>
         </div>
 
         <div class="tanyer">
@@ -372,7 +378,7 @@ Tomi</textarea></label>
       <div class="tartalom">
         <p class="cimbetu">Úgy utálok… láblécet írni</p>
         <a id="facebook-link" href="https://www.facebook.com/ugyutalok" target="_blank" rel="noopener">Marci a Facebookon is morog</a>
-        <p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2027.01.02.1</p>
+        <p>Amit a sorsolóba, a névsorokba és a borítékokba írsz, az a te böngésződben marad. Az űrlap a Google-nél nyílik meg, és csak azt kapom meg, amit ott elküldesz. A látogatókat név és süti nélkül számolom (GoatCounter). v2027.01.02.2</p>
       </div>
     </footer>
 
@@ -387,7 +393,7 @@ Tomi</textarea></label>
     <!-- a kis felugró üzenet, például: Másolva -->
     <div id="ertesites" role="status"></div>
 
-    <script src="program.js?v=2027.01.02.1"></script>
+    <script src="program.js?v=2027.01.02.2"></script>
     <!-- látogatószámláló, süti és név nélkül -->
     <script data-goatcounter="https://ugyutalok.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>

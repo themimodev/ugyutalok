@@ -242,7 +242,7 @@ elem('fel-gomb').onclick = () => {
 
 /* ============================================================
    6. …MOSOGATNI és …DÖNTENI: a sorsoló kerék
-   Egy kerék van, de kétféle dolgot tud. Hogy melyikben mi más, az a KEREK_MODOK-ban van.
+   Egy kerék van, de háromféle dolgot tud. Hogy melyikben mi más, az a KEREK_MODOK-ban van.
    ============================================================ */
 
 const SZELET_SZINEK = ['#ffd02e', '#ffe9e2', '#bfe5f8', '#fff3c4'];
@@ -281,6 +281,21 @@ const KEREK_MODOK = {
       'Aki újrapörgeti, az csal.',
     ],
   },
+  ex: {
+    szeletek: ['Ne', 'Ne', 'Aludj rá', 'Ne', 'Ne', 'Nehogy', 'Ne', 'Ne'], // itt nincs mező, a válasz úgyis ugyanaz
+    gomb: 'Írjak neki?',
+    eredmeny: (mit) => `${mit}. Eldöntve.`,
+    szamlalo: ['ex', 'Megkérdezte, írjon-e az exének'],
+    mondatok: [
+      'Ami egyszer odaégett, azt nem melegítjük újra.',
+      'Engem is mindig visszatesznek a tűzre. Nézd meg, mi lett belőlem.',
+      'Inkább mosogass el, abból legalább lesz valami.',
+      'Kérdezd meg a barátnődet is. Ő is ezt mondja.',
+      'Tedd le a telefont. Lefelé fordítva.',
+      'Pörgetheted még, de szólok, hogy mind ugyanaz.',
+      'Ha holnap délben is írnál neki, akkor se.',
+    ],
+  },
 };
 
 /* Élet-halál kérdést nem sorsolunk. Külön minta kell, mert egy „Életem” itt simán lehet becenév is. */
@@ -303,6 +318,7 @@ function kerekValtas(ujMod) {
   for (const resz of document.querySelectorAll('[data-kerek-resz]')) resz.hidden = resz.dataset.kerekResz !== ujMod;
   for (const gomb of document.querySelectorAll('[data-kerek]')) gomb.setAttribute('aria-pressed', gomb.dataset.kerek === ujMod);
   elem('porget-gomb').textContent = mod().gomb;
+  elem('ex-kuldese').hidden = true;
   kerekRajzolasa();
 }
 for (const gomb of document.querySelectorAll('[data-kerek]')) {
@@ -330,12 +346,14 @@ function nevekSzamolva() {
 
 /* Legfeljebb 12 név fér el a keréken */
 const nevek = () =>
+  mod().szeletek ||
   nevekSzamolva()
     .map((x) => x.nev)
     .slice(0, 12);
 
 /* Marci észreveszi, ha valakit többször írtak be */
 function csalas(nyertesNev) {
+  if (mod().szeletek) return '';
   const tobbszor = nevekSzamolva()
     .filter((x) => x.hanyszor > 1)
     .sort((a, b) => b.hanyszor - a.hanyszor);
@@ -428,10 +446,27 @@ elem('porget-gomb').onclick = () => {
       nyertes = lista[kihuzott];
       const mondat = csalas(nyertes) || (utolsoMondat = valassz(mod().mondatok, utolsoMondat));
       elem('sorsolas-eredmenye').innerHTML = `${mod().eredmeny(vedett(nyertes.replace(/[.?!]+$/, '')))}<small>${mondat}</small>`;
+      elem('ex-kuldese').hidden = kerekModja !== 'ex';
       tiltas(false);
     },
     azonnal ? 0 : 3450,
   );
+};
+
+/* Az exes kereket tovább lehet küldeni. Telefonon a megosztás nyílik meg, gépen kimásolja a linket. */
+elem('ex-kuldese').onclick = async () => {
+  szamol('ex-kuldes', 'Továbbküldte az exes kereket');
+  const cim = 'https://ugyutalok.hu/#ex';
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Írjak az exemnek?', text: 'Mielőtt írnál neki, kérdezd meg Marcit.', url: cim });
+    } else {
+      await navigator.clipboard.writeText(cim);
+      ertesit('Link másolva');
+    }
+  } catch (hiba) {
+    if (hiba.name !== 'AbortError') ertesit('Ezt a linket küldd: ugyutalok.hu/#ex', 5000); // az AbortError csak annyi, hogy meggondolta magát
+  }
 };
 
 /* Magára a tányérra kattintva is pörög */
@@ -1124,6 +1159,7 @@ function kisKezdobetu(szoveg) {
 
 /* Amire már van eszköz, oda viszi a látogatót */
 const MAR_VAN = [
+  { minta: /\bex(em|ed|ek|re|nek)|\bvolt (párom|pasim|férjem|feleségem|barátom|barátnőm)/i, hova: 'mosogatas', kerek: 'ex', igazitas: 'start', mondat: 'Arra már van valami. Mielőtt írnál neki, pörgess egyet.' },
   { minta: /pénzt? ?(be)?oszt|beosztani|spórol|hó ?vég/i, hova: 'boritek', igazitas: 'start', mondat: 'Arra már van valami, lent szétosztjuk borítékokba.' },
   { minta: /mosogat|edény|tányér/i, hova: 'mosogatas', kerek: 'mosogatas', igazitas: 'start', mondat: 'Arra már van valami, pörgesd meg lent!' },
   { minta: /főz|vacsor|ebéd|enni/i, hova: 'masik-vacsora', igazitas: 'center', mondat: 'Arra már van valami, kicsit lejjebb kapsz vacsorát.' },
@@ -1256,10 +1292,13 @@ elem('lehetosegek').value = adatok.lehetosegek;
 elem('elso-nevsor').value = adatok.elsoNevsor;
 elem('masodik-nevsor').value = adatok.masodikNevsor;
 
-kerekValtas(location.hash === '#dontes' ? 'dontes' : 'mosogatas'); // ez a kereket is megrajzolja
+/* Az ugyutalok.hu/#dontes és az ugyutalok.hu/#ex link rögtön a jó kerékkel nyílik */
+const linkbol = location.hash.slice(1);
+kerekValtas(Object.hasOwn(KEREK_MODOK, linkbol) ? linkbol : 'mosogatas'); // ez a kereket is megrajzolja
 ujVacsora();
 ujJelszo();
 nevsorokOsszevetese();
 listaRajzolasa();
 penzRajzolasa();
 marciAPenzrol('Üres hűtő, üres lábas. Nekem csendes nap, neked nem annyira.');
+if (linkbol === 'ex') elem('mosogatas').scrollIntoView();
